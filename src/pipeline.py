@@ -11,8 +11,11 @@ data is a no-op the second time, and dropping in a new day's raw partition
 only processes the new rows.
 
 Usage:
-    python3 src/pipeline.py              # incremental (default)
+    python3 src/pipeline.py              # incremental (default), local DuckDB warehouse
     python3 src/pipeline.py --full       # ignore watermarks, reload everything
+    LOAD_ENGINE=snowflake python3 src/pipeline.py   # load into real Snowflake instead
+                                                     # (requires SNOWFLAKE_* env vars --
+                                                     # see CLOUD_SETUP.md)
 """
 
 import csv
@@ -23,10 +26,17 @@ import uuid
 from datetime import date, datetime, timezone
 
 import extract
-import load
 import transform
 import validate
+from dotenv_loader import load_dotenv
 from watermark import set_watermark
+
+load_dotenv()
+
+if os.environ.get("LOAD_ENGINE", "duckdb").lower() == "snowflake":
+    import snowflake_sync as load
+else:
+    import load
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REJECTED_DIR = os.path.join(BASE_DIR, "data", "rejected")

@@ -25,7 +25,10 @@ To switch the pipeline over:
 
 import os
 
+from dotenv_loader import load_dotenv
 from load import RAW_SCHEMAS  # reuse the one schema definition, don't duplicate it
+
+load_dotenv()
 
 
 def get_connection():

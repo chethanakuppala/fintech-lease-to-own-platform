@@ -16,3 +16,7 @@ warehouse.duckdb
 warehouse.duckdb.wal
 logs/*.json
 logs/watermark.json
+
+# Real AWS/Snowflake credentials -- see .env.example for the template.
+# NEVER commit this file.
+.env

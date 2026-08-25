@@ -74,8 +74,10 @@ account -- see [Swapping in real AWS/Snowflake](#swapping-in-real-awssnowflake).
 | `src/watermark.py` | Tiny JSON watermark store (`logs/watermark.json`) driving incremental extraction |
 | `src/pipeline.py` | Orchestrates extract -> validate -> transform -> quality checks -> load -> SQL transforms -> log, for all 7 tables, and prints a reconciliation report |
 | `src/export_marts.py` | Pulls the 5 `MARTS.*` tables into `datamart_exports/*.csv` and `dashboard_data.json` |
-| `src/s3_sync.py` | Optional: push/pull `data/raw/` to a real S3 bucket |
-| `src/snowflake_sync.py` | Optional: drop-in replacement for `load.py` that loads into real Snowflake via `MERGE`, instead of DuckDB |
+| `src/s3_sync.py` | Optional: push/pull `data/raw/` to a real S3 bucket -- see `CLOUD_SETUP.md` |
+| `src/snowflake_sync.py` | Optional: drop-in replacement for `load.py` that loads into real Snowflake via `MERGE`, instead of DuckDB -- selected via `LOAD_ENGINE=snowflake` |
+| `src/dotenv_loader.py` | Minimal `.env` file loader (no dependency) for local AWS/Snowflake credentials |
+| `CLOUD_SETUP.md` | Step-by-step walkthrough: create a free-tier AWS account + IAM user + S3 bucket, a Snowflake free-trial account + warehouse/database/role, and run this pipeline against both for real |
 | `sql/staging/*.sql` | `RAW.*` -> `STAGING.STG_*`: trim/cast/re-validate FKs |
 | `sql/warehouse/*.sql` | `STAGING.*` -> `ANALYTICS.DIM_CUSTOMERS/DIM_RETAILERS/DIM_PRODUCTS/DIM_DATE` and `ANALYTICS.FACT_APPLICATIONS/FACT_LEASES/FACT_PAYMENTS` |
 | `sql/marts/*.sql` | `ANALYTICS.*` -> the 5 datamarts in `MARTS.*` |
@@ -155,7 +157,10 @@ is ever silently dropped):
 This project runs entirely locally by default -- that's deliberate, so the
 whole pipeline (and CI) works with zero AWS/Snowflake account required. Two
 modules make the swap to real cloud infrastructure a small, contained change
-rather than a rewrite:
+rather than a rewrite. **See [`CLOUD_SETUP.md`](CLOUD_SETUP.md) for the full
+step-by-step walkthrough** (creating a free-tier AWS account + scoped IAM
+user + S3 bucket, a Snowflake free-trial account + warehouse/database/role,
+and wiring the credentials in via a local, gitignored `.env` file).
 
 - **S3**: `src/s3_sync.py push` uploads `data/raw/` to `s3://$S3_BUCKET/raw/`
   preserving the exact partition layout already on disk; `pull` does the
@@ -165,11 +170,20 @@ rather than a rewrite:
 - **Snowflake**: `src/snowflake_sync.py` implements the same 5-function
   interface as `src/load.py` (`get_connection`, `ensure_raw_tables`,
   `load_known_ids`, `upsert`, `run_sql_file`), using a real Snowflake `MERGE`
-  for idempotent upserts instead of DuckDB's delete-then-insert. Swapping
-  `src/pipeline.py`'s `import load` for `import snowflake_sync as load` is
-  the entire migration -- every extract/validate/transform stage and all the
-  SQL in `sql/` are unchanged, because the warehouse engine sits behind one
-  small interface rather than being baked into the pipeline logic.
+  for idempotent upserts instead of DuckDB's delete-then-insert.
+  `src/pipeline.py` picks between them at runtime based on the `LOAD_ENGINE`
+  env var (`duckdb`, the default, or `snowflake`) -- every extract/validate/
+  transform stage and all the SQL in `sql/` are unchanged either way, because
+  the warehouse engine sits behind one small interface rather than being
+  baked into the pipeline logic:
+
+  ```bash
+  LOAD_ENGINE=snowflake python3 src/pipeline.py
+  ```
+- Both scripts read credentials from real environment variables or a local
+  `.env` file (via `src/dotenv_loader.py`, no external dependency) -- copy
+  `.env.example` to `.env` and fill in real values; `.env` is gitignored and
+  never committed.
 
 ## Tests & CI
 
