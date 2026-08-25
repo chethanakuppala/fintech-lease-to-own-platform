@@ -1,0 +1,7 @@
+# Optional: only needed to run src/s3_sync.py / src/snowflake_sync.py against
+# real AWS / Snowflake accounts instead of the local filesystem / DuckDB
+# stand-ins. Not required for generate_data.py, pipeline.py, the dashboard,
+# or the test suite -- kept out of requirements.txt so the core project has
+# zero external-account dependencies.
+boto3>=1.34
+snowflake-connector-python>=3.10

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech Lease-to-Own Data Platform — Dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11,11,11,0.10);
+  --track: rgba(11,11,11,0.05);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --good: #0ca30c;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --risk-A: #86b6ef;
+  --risk-B: #5598e7;
+  --risk-C: #2a78d6;
+  --risk-D: #1c5cab;
+  --risk-E: #104281;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --border: rgba(255,255,255,0.10);
+    --track: rgba(255,255,255,0.07);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --good: #0ca30c;
+    --warning: #fab219;
+    --critical: #d03b3b;
+    --risk-A: #86b6ef;
+    --risk-B: #5598e7;
+    --risk-C: #3987e5;
+    --risk-D: #1c5cab;
+    --risk-E: #104281;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d;
+  --surface-1: #1a1a19;
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --muted: #898781;
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --border: rgba(255,255,255,0.10);
+  --track: rgba(255,255,255,0.07);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --good: #0ca30c;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --risk-A: #86b6ef;
+  --risk-B: #5598e7;
+  --risk-C: #3987e5;
+  --risk-D: #1c5cab;
+  --risk-E: #104281;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 32px 20px 56px;
+  background: var(--page); color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px; line-height: 1.5;
+}
+.wrap { max-width: 1160px; margin: 0 auto; }
+header { margin-bottom: 20px; }
+h1 { font-size: 23px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.sub { color: var(--text-secondary); margin: 0; max-width: 90ch; }
+.banner {
+  margin: 16px 0 0; padding: 10px 14px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-1);
+  color: var(--text-secondary); font-size: 13px;
+}
+.tabbar { display: flex; gap: 4px; margin: 22px 0 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.tab-btn {
+  appearance: none; border: none; background: transparent; color: var(--text-secondary);
+  font: inherit; font-size: 13.5px; font-weight: 600; padding: 10px 16px; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text-primary); }
+.tab-btn.active { color: var(--series-1); border-bottom-color: var(--series-1); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 4px 0 20px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile-label { color: var(--text-secondary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.tile-value { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.tile-sub { color: var(--muted); font-size: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px 20px; margin-bottom: 16px; }
+.card h2 { font-size: 15px; margin: 0 0 2px; }
+.note { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 14px; }
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.row { display: grid; grid-template-columns: 230px 1fr 150px; align-items: center; gap: 10px; border-radius: 6px; outline: none; }
+.row:hover, .row:focus-visible { background: var(--track); }
+.row-label { color: var(--text-secondary); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-track { background: var(--track); border-radius: 0 4px 4px 0; height: 16px; }
+.row-fill { height: 16px; border-radius: 0 4px 4px 0; min-width: 3px; }
+.row-value { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.row-sub { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.linechart { width: 100%; height: auto; overflow: visible; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.series { fill: none; stroke: var(--series-1); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.series-2 { fill: none; stroke: var(--series-2); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.crosshair { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 3 3; }
+.hit { fill: transparent; }
+.legend-row { display: flex; gap: 18px; margin-top: 10px; flex-wrap: wrap; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 12.5px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; padding: 6px 0; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0 4px; font-size: 12.5px; }
+caption { text-align: left; color: var(--text-secondary); font-weight: 600; padding: 6px 0; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; font-variant-numeric: normal; }
+th { color: var(--muted); font-weight: 500; }
+.table-scroll { overflow-x: auto; }
+footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
+#tip {
+  position: fixed; pointer-events: none; opacity: 0; transition: opacity .1s;
+  background: var(--text-primary); color: var(--surface-1);
+  padding: 6px 9px; border-radius: 6px; font-size: 12px; white-space: nowrap; z-index: 10;
+}
+@media (max-width: 640px) { .row { grid-template-columns: 140px 1fr 100px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Fintech Lease-to-Own Data Platform</h1>
+    <p class="sub">A synthetic lease-to-own financing dataset -- 59,359
+      applications, 13,221 funded leases, and 204,330 scheduled
+      payments across 150 retail partners -- run through a full S3 → Python ETL →
+      Snowflake-style warehouse → datamart pipeline. This page is the Power BI stand-in described in
+      <code>POWERBI_BUILD_GUIDE.md</code>; the same 5 datamarts back both.</p>
+    <p class="banner"><strong>Synthetic data.</strong> Every customer, retailer, application, lease,
+      and payment is generated by <code>src/generate_data.py</code> for portfolio purposes -- no real
+      lender, retailer, or consumer is represented. The point of this project is the data-engineering
+      pipeline (ingestion, validation, warehouse modeling, datamarts), not a claim about any real
+      company's book of business.</p>
+  </header>
+
+  <div class="tabbar" role="tablist">
+    <button class="tab-btn active" data-tab="tab1" role="tab" aria-selected="true">Executive Overview</button>
+    <button class="tab-btn" data-tab="tab2" role="tab" aria-selected="false">Risk</button>
+    <button class="tab-btn" data-tab="tab3" role="tab" aria-selected="false">Retailers</button>
+    <button class="tab-btn" data-tab="tab4" role="tab" aria-selected="false">Data Quality</button>
+  </div>
+
+  <div class="tab-panel active" id="tab1">
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-label">Applications</div>
+        <div class="tile-value">59,359</div>
+        <div class="tile-sub">credit decisions in the warehouse</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Approval rate</div>
+        <div class="tile-value">41.5%</div>
+        <div class="tile-sub">24,634 approved</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Approved → lease conversion</div>
+        <div class="tile-value">53.7%</div>
+        <div class="tile-sub">13,221 funded leases</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Lease volume</div>
+        <div class="tile-value">$37.26M</div>
+        <div class="tile-sub">total funded lease amount</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Default rate</div>
+        <div class="tile-value">1.0%</div>
+        <div class="tile-sub">129 charged-off leases</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Delinquency rate</div>
+        <div class="tile-value">19.9%</div>
+        <div class="tile-sub">of 204,330 scheduled payments</div>
+      </div></div>
+    
+      <section class="card">
+        <h2>Application → approval → funded-lease funnel</h2>
+        <p class="note">Of every approved application, 53.7% converts into a funded lease -- the rest are approved but the customer never completes checkout with the retailer.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="Applications — 59,359 · 100.0%">
+          <div class="row-label">Applications</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:100.00%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">59,359<span class="row-sub">100.0%</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Approved — 24,634 · 41.5%">
+          <div class="row-label">Approved</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:41.50%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">24,634<span class="row-sub">41.5%</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Funded leases — 13,221 · 22.3%">
+          <div class="row-label">Funded leases</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:22.27%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">13,221<span class="row-sub">22.3%</span></div>
+        </div></div>
+      </section>
+    
+      <section class="card">
+        <h2>Monthly volume trend</h2>
+        <p class="note">Applications and approvals by month, March 2025 through August 2026 (the last bar is a partial month -- the incremental batch cuts off mid-day 2026-08-25).</p>
+        
+        <svg viewBox="0 0 900 300" class="linechart" role="img"
+             aria-label="Monthly applications and approvals trend">
+          <line x1="56" y1="266.0" x2="884" y2="266.0" class="grid"/><line x1="56" y1="182.7" x2="884" y2="182.7" class="grid"/><line x1="56" y1="99.3" x2="884" y2="99.3" class="grid"/><line x1="56" y1="16.0" x2="884" y2="16.0" class="grid"/>
+          <line x1="56" y1="266" x2="884" y2="266" class="axis"/>
+          <text x="48" y="270.0" class="tick" text-anchor="end">0</text><text x="48" y="186.7" class="tick" text-anchor="end">2,037</text><text x="48" y="103.3" class="tick" text-anchor="end">4,075</text><text x="48" y="20.0" class="tick" text-anchor="end">6,112</text><text x="56.0" y="286" class="tick" text-anchor="middle">25-03</text><text x="153.4" y="286" class="tick" text-anchor="middle">25-05</text><text x="250.8" y="286" class="tick" text-anchor="middle">25-07</text><text x="348.2" y="286" class="tick" text-anchor="middle">25-09</text><text x="445.6" y="286" class="tick" text-anchor="middle">25-11</text><text x="543.1" y="286" class="tick" text-anchor="middle">26-01</text><text x="640.5" y="286" class="tick" text-anchor="middle">26-03</text><text x="737.9" y="286" class="tick" text-anchor="middle">26-05</text><text x="835.3" y="286" class="tick" text-anchor="middle">26-07</text>
+          <polyline points="56.0,136.0 104.7,135.4 153.4,132.7 202.1,139.2 250.8,133.6 299.5,133.4 348.2,134.5 396.9,135.6 445.6,133.4 494.4,135.4 543.1,133.7 591.8,147.4 640.5,137.8 689.2,141.1 737.9,134.9 786.6,137.1 835.3,130.1 884.0,48.6" class="series"/>
+          <polyline points="56.0,210.6 104.7,212.6 153.4,210.4 202.1,215.9 250.8,210.4 299.5,211.2 348.2,212.3 396.9,212.5 445.6,213.0 494.4,213.4 543.1,207.7 591.8,216.4 640.5,211.3 689.2,212.1 737.9,213.6 786.6,214.3 835.3,208.7 884.0,174.0" class="series-2"/>
+          <line class="crosshair" x1="0" y1="16" x2="0" y2="266" style="opacity:0"/>
+          <rect x="42.0" y="16" width="28" height="250" class="hit" data-x="56.0" data-tip="2025-03 — 3,178 applications, 1,355 approved"/><rect x="90.7" y="16" width="28" height="250" class="hit" data-x="104.7" data-tip="2025-04 — 3,194 applications, 1,305 approved"/><rect x="139.4" y="16" width="28" height="250" class="hit" data-x="153.4" data-tip="2025-05 — 3,258 applications, 1,359 approved"/><rect x="188.1" y="16" width="28" height="250" class="hit" data-x="202.1" data-tip="2025-06 — 3,099 applications, 1,225 approved"/><rect x="236.8" y="16" width="28" height="250" class="hit" data-x="250.8" data-tip="2025-07 — 3,237 applications, 1,360 approved"/><rect x="285.5" y="16" width="28" height="250" class="hit" data-x="299.5" data-tip="2025-08 — 3,241 applications, 1,339 approved"/><rect x="334.2" y="16" width="28" height="250" class="hit" data-x="348.2" data-tip="2025-09 — 3,214 applications, 1,313 approved"/><rect x="382.9" y="16" width="28" height="250" class="hit" data-x="396.9" data-tip="2025-10 — 3,189 applications, 1,308 approved"/><rect x="431.6" y="16" width="28" height="250" class="hit" data-x="445.6" data-tip="2025-11 — 3,241 applications, 1,296 approved"/><rect x="480.4" y="16" width="28" height="250" class="hit" data-x="494.4" data-tip="2025-12 — 3,192 applications, 1,287 approved"/><rect x="529.1" y="16" width="28" height="250" class="hit" data-x="543.1" data-tip="2026-01 — 3,234 applications, 1,426 approved"/><rect x="577.8" y="16" width="28" height="250" class="hit" data-x="591.8" data-tip="2026-02 — 2,900 applications, 1,212 approved"/><rect x="626.5" y="16" width="28" height="250" class="hit" data-x="640.5" data-tip="2026-03 — 3,134 applications, 1,337 approved"/><rect x="675.2" y="16" width="28" height="250" class="hit" data-x="689.2" data-tip="2026-04 — 3,053 applications, 1,319 approved"/><rect x="723.9" y="16" width="28" height="250" class="hit" data-x="737.9" data-tip="2026-05 — 3,206 applications, 1,280 approved"/><rect x="772.6" y="16" width="28" height="250" class="hit" data-x="786.6" data-tip="2026-06 — 3,152 applications, 1,264 approved"/><rect x="821.3" y="16" width="28" height="250" class="hit" data-x="835.3" data-tip="2026-07 — 3,322 applications, 1,400 approved"/><rect x="870.0" y="16" width="28" height="250" class="hit" data-x="884.0" data-tip="2026-08 — 5,315 applications, 2,249 approved"/>
+        </svg>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch" style="background:var(--series-1)"></span>Applications</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--series-2)"></span>Approved</span>
+        </div>
+      </section>
+</div>
+  <div class="tab-panel" id="tab2">
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-label">Risk bands</div>
+        <div class="tile-value">A - E</div>
+        <div class="tile-sub">5-tier internal underwriting score</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Best-band approval rate</div>
+        <div class="tile-value">73.6%</div>
+        <div class="tile-sub">band A</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Worst-band approval rate</div>
+        <div class="tile-value">20.0%</div>
+        <div class="tile-sub">band E</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Worst-band delinquency</div>
+        <div class="tile-value">29.9%</div>
+        <div class="tile-sub">band E vs 12.4% in band A</div>
+      </div></div>
+    <div class="grid-2">
+      
+      <section class="card">
+        <h2>Approval rate by risk band</h2>
+        <p class="note">Underwriting approves the large majority of band-A applicants and only a fifth of band-E -- the score is doing real work.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="Band A — 73.6% · 4,234 applications">
+          <div class="row-label">Band A</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:100.00%;background:var(--risk-A)"></div>
+          </div>
+          <div class="row-value">73.6%<span class="row-sub">4,234 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band B — 59.7% · 10,076 applications">
+          <div class="row-label">Band B</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:81.20%;background:var(--risk-B)"></div>
+          </div>
+          <div class="row-value">59.7%<span class="row-sub">10,076 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band C — 46.1% · 16,691 applications">
+          <div class="row-label">Band C</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:62.62%;background:var(--risk-C)"></div>
+          </div>
+          <div class="row-value">46.1%<span class="row-sub">16,691 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band D — 32.4% · 17,249 applications">
+          <div class="row-label">Band D</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:44.04%;background:var(--risk-D)"></div>
+          </div>
+          <div class="row-value">32.4%<span class="row-sub">17,249 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band E — 20.0% · 11,109 applications">
+          <div class="row-label">Band E</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:27.17%;background:var(--risk-E)"></div>
+          </div>
+          <div class="row-value">20.0%<span class="row-sub">11,109 applications</span></div>
+        </div></div>
+      </section>
+      
+      <section class="card">
+        <h2>Payment delinquency rate by risk band</h2>
+        <p class="note">Share of scheduled weekly payments that were late or missed, by the risk band assigned at origination.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="Band A — 12.4% · 25,822 scheduled payments">
+          <div class="row-label">Band A</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:41.48%;background:var(--risk-A)"></div>
+          </div>
+          <div class="row-value">12.4%<span class="row-sub">25,822 scheduled payments</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band B — 15.1% · 50,087 scheduled payments">
+          <div class="row-label">Band B</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:50.37%;background:var(--risk-B)"></div>
+          </div>
+          <div class="row-value">15.1%<span class="row-sub">50,087 scheduled payments</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band C — 20.1% · 63,445 scheduled payments">
+          <div class="row-label">Band C</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:67.03%;background:var(--risk-C)"></div>
+          </div>
+          <div class="row-value">20.1%<span class="row-sub">63,445 scheduled payments</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band D — 24.9% · 46,571 scheduled payments">
+          <div class="row-label">Band D</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:83.33%;background:var(--risk-D)"></div>
+          </div>
+          <div class="row-value">24.9%<span class="row-sub">46,571 scheduled payments</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band E — 29.9% · 18,405 scheduled payments">
+          <div class="row-label">Band E</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:100.00%;background:var(--risk-E)"></div>
+          </div>
+          <div class="row-value">29.9%<span class="row-sub">18,405 scheduled payments</span></div>
+        </div></div>
+      </section>
+    </div>
+    
+      <section class="card">
+        <h2>Lease default (charge-off) rate by risk band</h2>
+        <p class="note">Share of funded leases that were ultimately charged off. Band E leases default roughly 3.5x more often than band A.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="Band A — 0.0% · 0 of 1,698 leases charged off">
+          <div class="row-label">Band A</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:0.80%;background:var(--risk-A)"></div>
+          </div>
+          <div class="row-value">0.0%<span class="row-sub">0 of 1,698 leases charged off</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band B — 0.1% · 2 of 3,244 leases charged off">
+          <div class="row-label">Band B</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:1.70%;background:var(--risk-B)"></div>
+          </div>
+          <div class="row-value">0.1%<span class="row-sub">2 of 3,244 leases charged off</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band C — 0.5% · 21 of 4,083 leases charged off">
+          <div class="row-label">Band C</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:14.45%;background:var(--risk-C)"></div>
+          </div>
+          <div class="row-value">0.5%<span class="row-sub">21 of 4,083 leases charged off</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band D — 2.1% · 64 of 3,006 leases charged off">
+          <div class="row-label">Band D</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:60.34%;background:var(--risk-D)"></div>
+          </div>
+          <div class="row-value">2.1%<span class="row-sub">64 of 3,006 leases charged off</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Band E — 3.5% · 42 of 1,190 leases charged off">
+          <div class="row-label">Band E</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:100.00%;background:var(--risk-E)"></div>
+          </div>
+          <div class="row-value">3.5%<span class="row-sub">42 of 1,190 leases charged off</span></div>
+        </div></div>
+      </section>
+    
+      <section class="card">
+        <h2>Risk band detail</h2>
+        <p class="note">Every figure behind the charts above.</p>
+        <table><caption>Risk band performance</caption><thead><tr><th>Band</th><th>Applications</th><th>Approval rate</th><th>Avg score</th><th>Leases</th><th>Lease volume</th><th>Default rate</th><th>Delinquency rate</th></tr></thead><tbody><tr><td>A</td><td>4,234</td><td>73.6%</td><td>86.4</td><td>1,698</td><td>$5.20M</td><td>0.0%</td><td>12.4%</td></tr><tr><td>B</td><td>10,076</td><td>59.7%</td><td>71.2</td><td>3,244</td><td>$9.54M</td><td>0.1%</td><td>15.1%</td></tr><tr><td>C</td><td>16,691</td><td>46.1%</td><td>56.5</td><td>4,083</td><td>$11.48M</td><td>0.5%</td><td>20.1%</td></tr><tr><td>D</td><td>17,249</td><td>32.4%</td><td>42.4</td><td>3,006</td><td>$8.01M</td><td>2.1%</td><td>24.9%</td></tr><tr><td>E</td><td>11,109</td><td>20.0%</td><td>26.8</td><td>1,190</td><td>$3.02M</td><td>3.5%</td><td>29.9%</td></tr></tbody></table>
+      </section>
+</div>
+  <div class="tab-panel" id="tab3">
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-label">Retailers</div>
+        <div class="tile-value">150</div>
+        <div class="tile-sub">active retail partners</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Top approval rate</div>
+        <div class="tile-value">62.7%</div>
+        <div class="tile-sub">Liberty Sleep Center</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Lowest approval rate</div>
+        <div class="tile-value">4.8%</div>
+        <div class="tile-sub">Coastal Jewelry &amp; Gifts</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Largest by lease volume</div>
+        <div class="tile-value">$448K</div>
+        <div class="tile-sub">Heritage Jewelry &amp; Gifts</div>
+      </div></div>
+    <div class="grid-2">
+      
+      <section class="card">
+        <h2>Highest approval rate (top 12)</h2>
+        <p class="note">Which retailers have the highest approval rates? Retailer-level applicant mix and average risk score drive most of the spread.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="Liberty Sleep Center — 62.7% · Mattresses &amp; Bedding · 370 applications">
+          <div class="row-label">Liberty Sleep Center</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:100.00%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">62.7%<span class="row-sub">Mattresses &amp; Bedding · 370 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Pioneer Auto Center — 62.4% · Tires &amp; Auto · 372 applications">
+          <div class="row-label">Pioneer Auto Center</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:99.47%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">62.4%<span class="row-sub">Tires &amp; Auto · 372 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Star Tire &amp; Auto — 60.0% · Tires &amp; Auto · 402 applications">
+          <div class="row-label">Star Tire &amp; Auto</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:95.61%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">60.0%<span class="row-sub">Tires &amp; Auto · 402 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Summit TV &amp; Appliance — 59.4% · Electronics · 387 applications">
+          <div class="row-label">Summit TV &amp; Appliance</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:94.78%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">59.4%<span class="row-sub">Electronics · 387 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Frontier Tire Outlet — 59.2% · Tires &amp; Auto · 427 applications">
+          <div class="row-label">Frontier Tire Outlet</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:94.50%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">59.2%<span class="row-sub">Tires &amp; Auto · 427 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Discount Auto Center — 59.2% · Tires &amp; Auto · 360 applications">
+          <div class="row-label">Discount Auto Center</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:94.37%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">59.2%<span class="row-sub">Tires &amp; Auto · 360 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Lakeside Auto Center — 58.9% · Tires &amp; Auto · 392 applications">
+          <div class="row-label">Lakeside Auto Center</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:93.99%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">58.9%<span class="row-sub">Tires &amp; Auto · 392 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Union Tech Outlet — 58.6% · Computers &amp; Laptops · 394 applications">
+          <div class="row-label">Union Tech Outlet</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:93.51%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">58.6%<span class="row-sub">Computers &amp; Laptops · 394 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Value Computers — 58.6% · Computers &amp; Laptops · 403 applications">
+          <div class="row-label">Value Computers</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:93.40%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">58.6%<span class="row-sub">Computers &amp; Laptops · 403 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Heritage Fitness Outlet — 58.3% · Home Fitness · 396 applications">
+          <div class="row-label">Heritage Fitness Outlet</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:93.03%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">58.3%<span class="row-sub">Home Fitness · 396 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="City Electronics Outlet — 58.3% · Electronics · 405 applications">
+          <div class="row-label">City Electronics Outlet</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:92.93%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">58.3%<span class="row-sub">Electronics · 405 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Value Computers — 58.2% · Computers &amp; Laptops · 402 applications">
+          <div class="row-label">Value Computers</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:92.84%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">58.2%<span class="row-sub">Computers &amp; Laptops · 402 applications</span></div>
+        </div></div>
+      </section>
+      
+      <section class="card">
+        <h2>Lowest approval rate (bottom 6)</h2>
+        <p class="note">The other end of the same ranking.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="Lakeside Jewelry &amp; Gifts — 13.0% · Jewelry · 391 applications">
+          <div class="row-label">Lakeside Jewelry &amp; Gifts</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:20.80%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">13.0%<span class="row-sub">Jewelry · 391 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Heritage Jewelry &amp; Gifts — 10.7% · Jewelry · 385 applications">
+          <div class="row-label">Heritage Jewelry &amp; Gifts</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:16.99%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">10.7%<span class="row-sub">Jewelry · 385 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Metro Jewelers — 10.6% · Jewelry · 415 applications">
+          <div class="row-label">Metro Jewelers</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:16.91%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">10.6%<span class="row-sub">Jewelry · 415 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Prime Fine Jewelry — 9.4% · Jewelry · 393 applications">
+          <div class="row-label">Prime Fine Jewelry</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:15.01%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">9.4%<span class="row-sub">Jewelry · 393 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Metro Fine Jewelry — 6.2% · Jewelry · 402 applications">
+          <div class="row-label">Metro Fine Jewelry</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:9.92%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">6.2%<span class="row-sub">Jewelry · 402 applications</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Coastal Jewelry &amp; Gifts — 4.8% · Jewelry · 393 applications">
+          <div class="row-label">Coastal Jewelry &amp; Gifts</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:7.70%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">4.8%<span class="row-sub">Jewelry · 393 applications</span></div>
+        </div></div>
+      </section>
+    </div>
+    
+      <section class="card">
+        <h2>Largest retailers by funded lease volume</h2>
+        <p class="note">Top 12 retail partners by total dollar lease volume.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="Heritage Jewelry &amp; Gifts — $448K · 53 leases · 54.0% conversion">
+          <div class="row-label">Heritage Jewelry &amp; Gifts</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:100.00%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$448K<span class="row-sub">53 leases · 54.0% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Coastal Furniture — $425K · 115 leases · 52.5% conversion">
+          <div class="row-label">Coastal Furniture</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:94.84%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$425K<span class="row-sub">115 leases · 52.5% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Union Appliance Outlet — $408K · 119 leases · 51.5% conversion">
+          <div class="row-label">Union Appliance Outlet</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:91.06%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$408K<span class="row-sub">119 leases · 51.5% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Frontier Furniture &amp; Mattress — $400K · 112 leases · 50.5% conversion">
+          <div class="row-label">Frontier Furniture &amp; Mattress</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:89.20%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$400K<span class="row-sub">112 leases · 50.5% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Prime Home Furnishings — $389K · 110 leases · 51.4% conversion">
+          <div class="row-label">Prime Home Furnishings</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:86.86%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$389K<span class="row-sub">110 leases · 51.4% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Value Home Appliance — $389K · 125 leases · 53.0% conversion">
+          <div class="row-label">Value Home Appliance</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:86.84%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$389K<span class="row-sub">125 leases · 53.0% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Coastal Home Furnishings — $381K · 108 leases · 57.5% conversion">
+          <div class="row-label">Coastal Home Furnishings</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:85.13%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$381K<span class="row-sub">108 leases · 57.5% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Union Jewelers — $380K · 45 leases · 47.9% conversion">
+          <div class="row-label">Union Jewelers</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:84.79%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$380K<span class="row-sub">45 leases · 47.9% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Prime Home Appliance — $379K · 112 leases · 56.0% conversion">
+          <div class="row-label">Prime Home Appliance</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:84.60%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$379K<span class="row-sub">112 leases · 56.0% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Liberty Sleep Center — $365K · 122 leases · 52.2% conversion">
+          <div class="row-label">Liberty Sleep Center</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:81.60%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$365K<span class="row-sub">122 leases · 52.2% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Star Sleep Center — $362K · 126 leases · 53.2% conversion">
+          <div class="row-label">Star Sleep Center</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:80.77%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$362K<span class="row-sub">126 leases · 53.2% conversion</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="Star Fine Jewelry — $362K · 43 leases · 60.9% conversion">
+          <div class="row-label">Star Fine Jewelry</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:80.75%;background:var(--series-2)"></div>
+          </div>
+          <div class="row-value">$362K<span class="row-sub">43 leases · 60.9% conversion</span></div>
+        </div></div>
+      </section>
+    <section class="card">
+      <h2>All retailers</h2>
+      <p class="note">Every retailer partner, ranked by approval rate.</p>
+      <details><summary>Show all 150 retailers</summary>
+        <table><caption>Retailer performance</caption><thead><tr><th>Retailer</th><th>Category</th><th>Region</th><th>Applications</th><th>Approval rate</th><th>Leases</th><th>Lease volume</th><th>Conversion</th><th>Default rate</th><th>Delinquency rate</th></tr></thead><tbody><tr><td>Liberty Sleep Center</td><td>Mattresses &amp; Bedding</td><td>South</td><td>370</td><td>62.7%</td><td>122</td><td>$365K</td><td>52.2%</td><td>0.0%</td><td>20.7%</td></tr><tr><td>Pioneer Auto Center</td><td>Tires &amp; Auto</td><td>West</td><td>372</td><td>62.4%</td><td>128</td><td>$211K</td><td>55.2%</td><td>0.8%</td><td>20.2%</td></tr><tr><td>Star Tire &amp; Auto</td><td>Tires &amp; Auto</td><td>West</td><td>402</td><td>60.0%</td><td>135</td><td>$237K</td><td>56.0%</td><td>0.0%</td><td>20.2%</td></tr><tr><td>Summit TV &amp; Appliance</td><td>Electronics</td><td>West</td><td>387</td><td>59.4%</td><td>125</td><td>$245K</td><td>53.5%</td><td>0.8%</td><td>19.4%</td></tr><tr><td>Frontier Tire Outlet</td><td>Tires &amp; Auto</td><td>Northeast</td><td>427</td><td>59.2%</td><td>128</td><td>$234K</td><td>50.2%</td><td>0.8%</td><td>19.4%</td></tr><tr><td>Discount Auto Center</td><td>Tires &amp; Auto</td><td>Midwest</td><td>360</td><td>59.2%</td><td>120</td><td>$212K</td><td>56.8%</td><td>0.8%</td><td>19.9%</td></tr><tr><td>Lakeside Auto Center</td><td>Tires &amp; Auto</td><td>South</td><td>392</td><td>58.9%</td><td>122</td><td>$208K</td><td>53.2%</td><td>1.6%</td><td>23.5%</td></tr><tr><td>Union Tech Outlet</td><td>Computers &amp; Laptops</td><td>South</td><td>394</td><td>58.6%</td><td>118</td><td>$235K</td><td>51.5%</td><td>0.0%</td><td>20.8%</td></tr><tr><td>Value Computers</td><td>Computers &amp; Laptops</td><td>South</td><td>403</td><td>58.6%</td><td>131</td><td>$283K</td><td>55.5%</td><td>0.8%</td><td>20.4%</td></tr><tr><td>Heritage Fitness Outlet</td><td>Home Fitness</td><td>West</td><td>396</td><td>58.3%</td><td>129</td><td>$334K</td><td>55.0%</td><td>1.6%</td><td>20.3%</td></tr><tr><td>City Electronics Outlet</td><td>Electronics</td><td>Midwest</td><td>405</td><td>58.3%</td><td>125</td><td>$277K</td><td>53.0%</td><td>0.0%</td><td>20.0%</td></tr><tr><td>Value Computers</td><td>Computers &amp; Laptops</td><td>South</td><td>402</td><td>58.2%</td><td>124</td><td>$259K</td><td>52.6%</td><td>0.8%</td><td>21.1%</td></tr><tr><td>Heritage Auto Center</td><td>Tires &amp; Auto</td><td>South</td><td>405</td><td>57.5%</td><td>124</td><td>$225K</td><td>53.2%</td><td>0.0%</td><td>19.4%</td></tr><tr><td>Summit Electronics Outlet</td><td>Electronics</td><td>Northeast</td><td>394</td><td>57.4%</td><td>127</td><td>$264K</td><td>55.8%</td><td>0.8%</td><td>19.4%</td></tr><tr><td>Star Sleep Center</td><td>Mattresses &amp; Bedding</td><td>West</td><td>415</td><td>57.1%</td><td>126</td><td>$362K</td><td>53.2%</td><td>0.8%</td><td>20.9%</td></tr><tr><td>Liberty TV &amp; Appliance</td><td>Electronics</td><td>South</td><td>392</td><td>56.9%</td><td>113</td><td>$233K</td><td>50.7%</td><td>1.8%</td><td>20.2%</td></tr><tr><td>Prime Tire &amp; Auto</td><td>Tires &amp; Auto</td><td>Midwest</td><td>400</td><td>56.2%</td><td>122</td><td>$208K</td><td>53.8%</td><td>1.6%</td><td>21.7%</td></tr><tr><td>Frontier Furniture &amp; Mattress</td><td>Furniture</td><td>South</td><td>395</td><td>56.2%</td><td>112</td><td>$400K</td><td>50.5%</td><td>1.8%</td><td>20.8%</td></tr><tr><td>National Tire Outlet</td><td>Tires &amp; Auto</td><td>West</td><td>402</td><td>56.0%</td><td>117</td><td>$207K</td><td>52.9%</td><td>0.8%</td><td>19.6%</td></tr><tr><td>Union Appliance Outlet</td><td>Appliances</td><td>Northeast</td><td>426</td><td>54.2%</td><td>119</td><td>$408K</td><td>51.5%</td><td>0.8%</td><td>19.6%</td></tr><tr><td>Metro Sleep Center</td><td>Mattresses &amp; Bedding</td><td>Northeast</td><td>403</td><td>53.6%</td><td>116</td><td>$344K</td><td>54.2%</td><td>1.7%</td><td>20.2%</td></tr><tr><td>Crossroads Fitness Outlet</td><td>Home Fitness</td><td>South</td><td>361</td><td>53.5%</td><td>103</td><td>$265K</td><td>53.4%</td><td>1.9%</td><td>21.7%</td></tr><tr><td>Metro Fitness Outlet</td><td>Home Fitness</td><td>Northeast</td><td>376</td><td>53.2%</td><td>110</td><td>$305K</td><td>55.0%</td><td>1.8%</td><td>20.8%</td></tr><tr><td>Value Home Appliance</td><td>Appliances</td><td>Midwest</td><td>441</td><td>53.1%</td><td>125</td><td>$389K</td><td>53.0%</td><td>0.0%</td><td>21.6%</td></tr><tr><td>Metro Sleep Center</td><td>Mattresses &amp; Bedding</td><td>Midwest</td><td>401</td><td>52.9%</td><td>117</td><td>$359K</td><td>55.2%</td><td>0.0%</td><td>19.1%</td></tr><tr><td>Lakeside Computers</td><td>Computers &amp; Laptops</td><td>Northeast</td><td>384</td><td>52.9%</td><td>105</td><td>$229K</td><td>51.7%</td><td>0.9%</td><td>20.8%</td></tr><tr><td>Prime Home Furnishings</td><td>Furniture</td><td>Midwest</td><td>405</td><td>52.8%</td><td>110</td><td>$389K</td><td>51.4%</td><td>0.0%</td><td>19.4%</td></tr><tr><td>Capitol Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>South</td><td>415</td><td>52.5%</td><td>125</td><td>$294K</td><td>57.3%</td><td>1.6%</td><td>19.6%</td></tr><tr><td>Liberty Fitness Outlet</td><td>Home Fitness</td><td>Northeast</td><td>418</td><td>52.4%</td><td>123</td><td>$322K</td><td>56.2%</td><td>0.8%</td><td>21.4%</td></tr><tr><td>Coastal Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>South</td><td>371</td><td>52.0%</td><td>105</td><td>$213K</td><td>54.9%</td><td>3.8%</td><td>22.1%</td></tr><tr><td>Value Appliance Outlet</td><td>Appliances</td><td>South</td><td>358</td><td>52.0%</td><td>95</td><td>$322K</td><td>50.5%</td><td>0.0%</td><td>19.9%</td></tr><tr><td>Discount Electronics</td><td>Electronics</td><td>Midwest</td><td>365</td><td>51.8%</td><td>88</td><td>$177K</td><td>46.6%</td><td>1.1%</td><td>18.3%</td></tr><tr><td>Union Computers</td><td>Computers &amp; Laptops</td><td>Northeast</td><td>396</td><td>51.8%</td><td>113</td><td>$237K</td><td>55.1%</td><td>0.0%</td><td>19.9%</td></tr><tr><td>National Electronics</td><td>Electronics</td><td>Midwest</td><td>427</td><td>51.8%</td><td>120</td><td>$269K</td><td>54.3%</td><td>0.0%</td><td>22.3%</td></tr><tr><td>Home Electronics</td><td>Electronics</td><td>Northeast</td><td>375</td><td>51.7%</td><td>109</td><td>$215K</td><td>56.7%</td><td>0.0%</td><td>20.3%</td></tr><tr><td>City Mattress Outlet</td><td>Mattresses &amp; Bedding</td><td>South</td><td>420</td><td>51.7%</td><td>118</td><td>$336K</td><td>54.4%</td><td>0.0%</td><td>19.7%</td></tr><tr><td>Prime Sleep Center</td><td>Mattresses &amp; Bedding</td><td>West</td><td>377</td><td>51.5%</td><td>104</td><td>$313K</td><td>53.1%</td><td>0.0%</td><td>21.3%</td></tr><tr><td>Frontier Tire &amp; Auto</td><td>Tires &amp; Auto</td><td>West</td><td>366</td><td>51.4%</td><td>100</td><td>$180K</td><td>53.2%</td><td>2.0%</td><td>20.1%</td></tr><tr><td>Coastal Furniture</td><td>Furniture</td><td>Midwest</td><td>424</td><td>51.2%</td><td>115</td><td>$425K</td><td>52.5%</td><td>5.2%</td><td>23.8%</td></tr><tr><td>Lakeside Fitness Equipment</td><td>Home Fitness</td><td>South</td><td>397</td><td>51.1%</td><td>99</td><td>$256K</td><td>47.8%</td><td>2.0%</td><td>21.4%</td></tr><tr><td>Metro Electronics</td><td>Electronics</td><td>West</td><td>388</td><td>51.0%</td><td>101</td><td>$234K</td><td>51.0%</td><td>1.0%</td><td>19.7%</td></tr><tr><td>City Furniture &amp; Mattress</td><td>Furniture</td><td>South</td><td>391</td><td>50.6%</td><td>104</td><td>$350K</td><td>52.5%</td><td>1.9%</td><td>19.3%</td></tr><tr><td>Prime Home Appliance</td><td>Appliances</td><td>Midwest</td><td>396</td><td>50.5%</td><td>112</td><td>$379K</td><td>56.0%</td><td>2.7%</td><td>19.1%</td></tr><tr><td>Crossroads Tire Outlet</td><td>Tires &amp; Auto</td><td>Northeast</td><td>398</td><td>50.5%</td><td>122</td><td>$200K</td><td>60.7%</td><td>0.8%</td><td>18.3%</td></tr><tr><td>Pioneer Fitness Equipment</td><td>Home Fitness</td><td>Northeast</td><td>415</td><td>50.4%</td><td>109</td><td>$294K</td><td>53.6%</td><td>0.9%</td><td>21.6%</td></tr><tr><td>Capitol Fitness Outlet</td><td>Home Fitness</td><td>West</td><td>388</td><td>50.3%</td><td>105</td><td>$277K</td><td>54.9%</td><td>1.9%</td><td>19.1%</td></tr><tr><td>Union Appliance Outlet</td><td>Appliances</td><td>Midwest</td><td>372</td><td>50.0%</td><td>101</td><td>$333K</td><td>54.3%</td><td>0.0%</td><td>18.0%</td></tr><tr><td>Capitol Tech Outlet</td><td>Computers &amp; Laptops</td><td>South</td><td>380</td><td>49.2%</td><td>102</td><td>$221K</td><td>55.6%</td><td>1.0%</td><td>21.9%</td></tr><tr><td>Crossroads Furniture</td><td>Furniture</td><td>South</td><td>387</td><td>48.8%</td><td>100</td><td>$353K</td><td>52.9%</td><td>0.0%</td><td>21.3%</td></tr><tr><td>Crossroads Home Fitness</td><td>Home Fitness</td><td>South</td><td>398</td><td>48.7%</td><td>100</td><td>$282K</td><td>51.5%</td><td>0.0%</td><td>20.6%</td></tr><tr><td>City Tech Outlet</td><td>Computers &amp; Laptops</td><td>Northeast</td><td>379</td><td>48.5%</td><td>96</td><td>$176K</td><td>52.2%</td><td>1.0%</td><td>19.4%</td></tr><tr><td>Star Home Appliance</td><td>Appliances</td><td>West</td><td>374</td><td>48.1%</td><td>97</td><td>$328K</td><td>53.9%</td><td>0.0%</td><td>20.3%</td></tr><tr><td>Coastal Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>Midwest</td><td>406</td><td>47.8%</td><td>117</td><td>$259K</td><td>60.3%</td><td>1.7%</td><td>20.4%</td></tr><tr><td>Coastal Home Furnishings</td><td>Furniture</td><td>South</td><td>395</td><td>47.6%</td><td>108</td><td>$381K</td><td>57.5%</td><td>1.9%</td><td>19.7%</td></tr><tr><td>Heritage Tire &amp; Auto</td><td>Tires &amp; Auto</td><td>Midwest</td><td>419</td><td>47.3%</td><td>106</td><td>$191K</td><td>53.5%</td><td>0.9%</td><td>23.0%</td></tr><tr><td>Frontier Tire Outlet</td><td>Tires &amp; Auto</td><td>South</td><td>397</td><td>47.1%</td><td>89</td><td>$146K</td><td>47.1%</td><td>2.2%</td><td>20.5%</td></tr><tr><td>Union Tech Outlet</td><td>Computers &amp; Laptops</td><td>West</td><td>420</td><td>46.9%</td><td>120</td><td>$261K</td><td>60.4%</td><td>0.8%</td><td>20.3%</td></tr><tr><td>Coastal Furniture</td><td>Furniture</td><td>Midwest</td><td>367</td><td>46.9%</td><td>94</td><td>$325K</td><td>54.6%</td><td>1.1%</td><td>19.8%</td></tr><tr><td>Star Furniture</td><td>Furniture</td><td>Midwest</td><td>406</td><td>46.8%</td><td>100</td><td>$342K</td><td>52.6%</td><td>3.0%</td><td>19.2%</td></tr><tr><td>Family Fitness Equipment</td><td>Home Fitness</td><td>West</td><td>375</td><td>46.4%</td><td>106</td><td>$289K</td><td>60.9%</td><td>1.9%</td><td>20.1%</td></tr><tr><td>Liberty Electronics</td><td>Electronics</td><td>Northeast</td><td>388</td><td>46.4%</td><td>97</td><td>$218K</td><td>53.9%</td><td>0.0%</td><td>18.5%</td></tr><tr><td>Coastal Fitness Equipment</td><td>Home Fitness</td><td>Midwest</td><td>427</td><td>46.4%</td><td>106</td><td>$294K</td><td>54.0%</td><td>0.9%</td><td>20.2%</td></tr><tr><td>City Mattress Outlet</td><td>Mattresses &amp; Bedding</td><td>Northeast</td><td>438</td><td>45.9%</td><td>113</td><td>$322K</td><td>56.2%</td><td>4.4%</td><td>22.1%</td></tr><tr><td>City Home Fitness</td><td>Home Fitness</td><td>Northeast</td><td>408</td><td>45.8%</td><td>102</td><td>$264K</td><td>55.1%</td><td>0.0%</td><td>20.6%</td></tr><tr><td>Discount Electronics Outlet</td><td>Electronics</td><td>Midwest</td><td>395</td><td>44.8%</td><td>91</td><td>$185K</td><td>52.0%</td><td>1.1%</td><td>19.1%</td></tr><tr><td>Heritage Fitness Equipment</td><td>Home Fitness</td><td>West</td><td>369</td><td>44.4%</td><td>82</td><td>$216K</td><td>50.0%</td><td>0.0%</td><td>17.7%</td></tr><tr><td>Value Electronics</td><td>Electronics</td><td>West</td><td>397</td><td>44.3%</td><td>98</td><td>$222K</td><td>55.7%</td><td>2.0%</td><td>19.0%</td></tr><tr><td>Heritage Sleep Center</td><td>Mattresses &amp; Bedding</td><td>Northeast</td><td>395</td><td>44.3%</td><td>89</td><td>$265K</td><td>50.3%</td><td>1.1%</td><td>19.4%</td></tr><tr><td>Liberty Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>South</td><td>407</td><td>44.0%</td><td>86</td><td>$164K</td><td>48.0%</td><td>1.2%</td><td>20.4%</td></tr><tr><td>Crossroads Home Furnishings</td><td>Furniture</td><td>West</td><td>368</td><td>43.8%</td><td>92</td><td>$342K</td><td>57.8%</td><td>0.0%</td><td>19.7%</td></tr><tr><td>Lakeside Mattress Outlet</td><td>Mattresses &amp; Bedding</td><td>South</td><td>421</td><td>43.5%</td><td>113</td><td>$322K</td><td>61.8%</td><td>0.9%</td><td>18.8%</td></tr><tr><td>Frontier Electronics Outlet</td><td>Electronics</td><td>Northeast</td><td>382</td><td>43.5%</td><td>90</td><td>$191K</td><td>54.2%</td><td>1.1%</td><td>18.0%</td></tr><tr><td>Riverside Electronics</td><td>Electronics</td><td>Northeast</td><td>386</td><td>43.3%</td><td>95</td><td>$196K</td><td>56.3%</td><td>0.0%</td><td>22.2%</td></tr><tr><td>Family Mattress Co.</td><td>Mattresses &amp; Bedding</td><td>South</td><td>424</td><td>43.2%</td><td>90</td><td>$282K</td><td>48.6%</td><td>0.0%</td><td>18.3%</td></tr><tr><td>Family Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>South</td><td>400</td><td>43.0%</td><td>89</td><td>$203K</td><td>51.7%</td><td>0.0%</td><td>21.4%</td></tr><tr><td>City Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>South</td><td>389</td><td>42.9%</td><td>97</td><td>$203K</td><td>58.1%</td><td>0.0%</td><td>22.2%</td></tr><tr><td>National Electronics</td><td>Electronics</td><td>Northeast</td><td>411</td><td>42.6%</td><td>105</td><td>$228K</td><td>60.0%</td><td>0.9%</td><td>20.1%</td></tr><tr><td>Crossroads Mattress Co.</td><td>Mattresses &amp; Bedding</td><td>Northeast</td><td>386</td><td>42.5%</td><td>86</td><td>$249K</td><td>51.8%</td><td>2.3%</td><td>19.3%</td></tr><tr><td>Union Sleep Center</td><td>Mattresses &amp; Bedding</td><td>Midwest</td><td>365</td><td>42.5%</td><td>70</td><td>$195K</td><td>45.2%</td><td>0.0%</td><td>19.8%</td></tr><tr><td>Heritage Furniture</td><td>Furniture</td><td>Midwest</td><td>420</td><td>42.4%</td><td>99</td><td>$356K</td><td>55.6%</td><td>1.0%</td><td>20.3%</td></tr><tr><td>Capitol Computers</td><td>Computers &amp; Laptops</td><td>Northeast</td><td>418</td><td>42.3%</td><td>87</td><td>$197K</td><td>49.1%</td><td>0.0%</td><td>20.7%</td></tr><tr><td>Summit Tire &amp; Auto</td><td>Tires &amp; Auto</td><td>West</td><td>387</td><td>42.1%</td><td>80</td><td>$137K</td><td>49.1%</td><td>2.5%</td><td>22.6%</td></tr><tr><td>Prime Fitness Equipment</td><td>Home Fitness</td><td>South</td><td>370</td><td>41.9%</td><td>84</td><td>$231K</td><td>54.2%</td><td>1.2%</td><td>19.5%</td></tr><tr><td>Lakeside Home Appliance</td><td>Appliances</td><td>West</td><td>418</td><td>41.9%</td><td>92</td><td>$301K</td><td>52.6%</td><td>0.0%</td><td>18.9%</td></tr><tr><td>Discount Auto Center</td><td>Tires &amp; Auto</td><td>South</td><td>428</td><td>41.8%</td><td>92</td><td>$158K</td><td>51.4%</td><td>0.0%</td><td>19.2%</td></tr><tr><td>Frontier Tire &amp; Auto</td><td>Tires &amp; Auto</td><td>Midwest</td><td>387</td><td>41.6%</td><td>80</td><td>$152K</td><td>49.7%</td><td>1.2%</td><td>18.1%</td></tr><tr><td>Star Auto Center</td><td>Tires &amp; Auto</td><td>South</td><td>408</td><td>41.4%</td><td>91</td><td>$166K</td><td>53.2%</td><td>0.0%</td><td>18.6%</td></tr><tr><td>National Mattress Co.</td><td>Mattresses &amp; Bedding</td><td>Northeast</td><td>430</td><td>41.4%</td><td>95</td><td>$284K</td><td>53.4%</td><td>0.0%</td><td>18.4%</td></tr><tr><td>Crossroads Home Fitness</td><td>Home Fitness</td><td>Midwest</td><td>389</td><td>40.9%</td><td>88</td><td>$219K</td><td>55.4%</td><td>0.0%</td><td>17.7%</td></tr><tr><td>City Fitness Equipment</td><td>Home Fitness</td><td>Northeast</td><td>425</td><td>40.7%</td><td>89</td><td>$229K</td><td>51.5%</td><td>2.2%</td><td>19.3%</td></tr><tr><td>Liberty Auto Center</td><td>Tires &amp; Auto</td><td>Northeast</td><td>381</td><td>40.7%</td><td>93</td><td>$165K</td><td>60.0%</td><td>1.1%</td><td>17.0%</td></tr><tr><td>City Appliance Center</td><td>Appliances</td><td>Midwest</td><td>384</td><td>40.6%</td><td>79</td><td>$277K</td><td>50.6%</td><td>0.0%</td><td>19.3%</td></tr><tr><td>Home Furniture</td><td>Furniture</td><td>West</td><td>397</td><td>40.3%</td><td>89</td><td>$306K</td><td>55.6%</td><td>3.4%</td><td>18.4%</td></tr><tr><td>Value Mattress Co.</td><td>Mattresses &amp; Bedding</td><td>Midwest</td><td>423</td><td>39.5%</td><td>86</td><td>$255K</td><td>51.5%</td><td>0.0%</td><td>18.5%</td></tr><tr><td>Coastal Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>South</td><td>387</td><td>39.3%</td><td>77</td><td>$151K</td><td>50.7%</td><td>1.3%</td><td>19.2%</td></tr><tr><td>Metro Furniture</td><td>Furniture</td><td>Northeast</td><td>397</td><td>39.0%</td><td>89</td><td>$296K</td><td>57.4%</td><td>1.1%</td><td>21.1%</td></tr><tr><td>City Electronics</td><td>Electronics</td><td>South</td><td>395</td><td>39.0%</td><td>86</td><td>$184K</td><td>55.8%</td><td>3.5%</td><td>21.0%</td></tr><tr><td>City Home Appliance</td><td>Appliances</td><td>South</td><td>402</td><td>38.6%</td><td>87</td><td>$272K</td><td>56.8%</td><td>1.1%</td><td>21.0%</td></tr><tr><td>Frontier Furniture</td><td>Furniture</td><td>Midwest</td><td>392</td><td>38.5%</td><td>80</td><td>$291K</td><td>53.0%</td><td>0.0%</td><td>20.8%</td></tr><tr><td>Home Home Fitness</td><td>Home Fitness</td><td>South</td><td>377</td><td>38.5%</td><td>65</td><td>$169K</td><td>44.8%</td><td>1.5%</td><td>16.9%</td></tr><tr><td>Frontier Appliance Outlet</td><td>Appliances</td><td>West</td><td>385</td><td>38.4%</td><td>76</td><td>$238K</td><td>52.0%</td><td>1.3%</td><td>20.5%</td></tr><tr><td>Prime Sleep Center</td><td>Mattresses &amp; Bedding</td><td>Northeast</td><td>404</td><td>38.1%</td><td>88</td><td>$268K</td><td>57.1%</td><td>2.3%</td><td>18.6%</td></tr><tr><td>City Home Furnishings</td><td>Furniture</td><td>South</td><td>381</td><td>37.5%</td><td>81</td><td>$248K</td><td>57.3%</td><td>0.0%</td><td>17.7%</td></tr><tr><td>Value Appliance Center</td><td>Appliances</td><td>South</td><td>408</td><td>37.2%</td><td>81</td><td>$272K</td><td>54.6%</td><td>1.2%</td><td>20.4%</td></tr><tr><td>Frontier Furniture</td><td>Furniture</td><td>South</td><td>412</td><td>37.1%</td><td>86</td><td>$293K</td><td>56.2%</td><td>0.0%</td><td>17.7%</td></tr><tr><td>Riverside Electronics Outlet</td><td>Electronics</td><td>Northeast</td><td>398</td><td>36.9%</td><td>74</td><td>$163K</td><td>49.7%</td><td>1.4%</td><td>19.0%</td></tr><tr><td>Capitol Mattress Co.</td><td>Mattresses &amp; Bedding</td><td>Northeast</td><td>407</td><td>36.9%</td><td>81</td><td>$240K</td><td>54.0%</td><td>0.0%</td><td>19.1%</td></tr><tr><td>National Computers</td><td>Computers &amp; Laptops</td><td>South</td><td>350</td><td>36.0%</td><td>62</td><td>$133K</td><td>48.4%</td><td>0.0%</td><td>20.6%</td></tr><tr><td>Riverside Home Appliance</td><td>Appliances</td><td>West</td><td>406</td><td>36.0%</td><td>88</td><td>$285K</td><td>59.6%</td><td>0.0%</td><td>18.6%</td></tr><tr><td>City Fitness Equipment</td><td>Home Fitness</td><td>Northeast</td><td>371</td><td>35.6%</td><td>77</td><td>$201K</td><td>59.1%</td><td>3.9%</td><td>20.3%</td></tr><tr><td>Family Tire &amp; Auto</td><td>Tires &amp; Auto</td><td>Midwest</td><td>388</td><td>35.6%</td><td>71</td><td>$125K</td><td>50.7%</td><td>0.0%</td><td>19.5%</td></tr><tr><td>Riverside Mattress Outlet</td><td>Mattresses &amp; Bedding</td><td>Midwest</td><td>360</td><td>35.6%</td><td>73</td><td>$210K</td><td>57.0%</td><td>0.0%</td><td>18.6%</td></tr><tr><td>Discount Electronics</td><td>Electronics</td><td>South</td><td>390</td><td>35.1%</td><td>73</td><td>$154K</td><td>53.3%</td><td>1.4%</td><td>19.3%</td></tr><tr><td>Crossroads Fitness Equipment</td><td>Home Fitness</td><td>Midwest</td><td>397</td><td>35.0%</td><td>79</td><td>$213K</td><td>56.1%</td><td>0.0%</td><td>18.2%</td></tr><tr><td>Value Appliance Outlet</td><td>Appliances</td><td>Northeast</td><td>390</td><td>34.4%</td><td>62</td><td>$195K</td><td>47.0%</td><td>0.0%</td><td>20.1%</td></tr><tr><td>Lakeside TV &amp; Appliance</td><td>Electronics</td><td>West</td><td>415</td><td>34.2%</td><td>76</td><td>$139K</td><td>53.5%</td><td>0.0%</td><td>20.1%</td></tr><tr><td>Prime Appliance Center</td><td>Appliances</td><td>Northeast</td><td>425</td><td>33.9%</td><td>73</td><td>$225K</td><td>51.4%</td><td>2.7%</td><td>19.6%</td></tr><tr><td>City Mattress Co.</td><td>Mattresses &amp; Bedding</td><td>West</td><td>384</td><td>33.9%</td><td>75</td><td>$213K</td><td>57.7%</td><td>0.0%</td><td>18.6%</td></tr><tr><td>Frontier Appliance Center</td><td>Appliances</td><td>West</td><td>410</td><td>33.7%</td><td>78</td><td>$276K</td><td>56.5%</td><td>1.3%</td><td>17.3%</td></tr><tr><td>Liberty Appliance Outlet</td><td>Appliances</td><td>Northeast</td><td>389</td><td>33.4%</td><td>69</td><td>$233K</td><td>53.9%</td><td>0.0%</td><td>19.0%</td></tr><tr><td>Star Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>Midwest</td><td>401</td><td>33.4%</td><td>66</td><td>$144K</td><td>48.5%</td><td>3.0%</td><td>22.5%</td></tr><tr><td>National Electronics &amp; PC</td><td>Computers &amp; Laptops</td><td>Northeast</td><td>396</td><td>33.3%</td><td>72</td><td>$137K</td><td>54.5%</td><td>0.0%</td><td>17.4%</td></tr><tr><td>Home Furniture</td><td>Furniture</td><td>South</td><td>414</td><td>33.1%</td><td>72</td><td>$259K</td><td>51.8%</td><td>0.0%</td><td>19.7%</td></tr><tr><td>Summit Furniture &amp; Mattress</td><td>Furniture</td><td>West</td><td>418</td><td>32.8%</td><td>80</td><td>$273K</td><td>58.4%</td><td>1.2%</td><td>19.3%</td></tr><tr><td>Star Furniture &amp; Mattress</td><td>Furniture</td><td>Northeast</td><td>382</td><td>32.7%</td><td>70</td><td>$247K</td><td>56.0%</td><td>0.0%</td><td>20.3%</td></tr><tr><td>Liberty Electronics</td><td>Electronics</td><td>South</td><td>392</td><td>32.6%</td><td>78</td><td>$180K</td><td>60.2%</td><td>0.0%</td><td>19.7%</td></tr><tr><td>Heritage Sleep Center</td><td>Mattresses &amp; Bedding</td><td>West</td><td>411</td><td>32.4%</td><td>76</td><td>$223K</td><td>57.1%</td><td>2.6%</td><td>18.9%</td></tr><tr><td>National Appliance Outlet</td><td>Appliances</td><td>West</td><td>395</td><td>31.9%</td><td>64</td><td>$217K</td><td>51.6%</td><td>3.1%</td><td>21.0%</td></tr><tr><td>Capitol Appliance Outlet</td><td>Appliances</td><td>Midwest</td><td>412</td><td>29.9%</td><td>64</td><td>$204K</td><td>52.0%</td><td>1.6%</td><td>18.9%</td></tr><tr><td>Lakeside Auto Center</td><td>Tires &amp; Auto</td><td>Northeast</td><td>396</td><td>28.5%</td><td>61</td><td>$106K</td><td>54.9%</td><td>0.0%</td><td>19.4%</td></tr><tr><td>Pioneer Home Furnishings</td><td>Furniture</td><td>West</td><td>387</td><td>28.2%</td><td>57</td><td>$182K</td><td>51.4%</td><td>0.0%</td><td>19.1%</td></tr><tr><td>Summit Appliance Outlet</td><td>Appliances</td><td>South</td><td>388</td><td>26.8%</td><td>49</td><td>$172K</td><td>47.1%</td><td>0.0%</td><td>17.8%</td></tr><tr><td>Heritage Jewelry &amp; Gifts</td><td>Jewelry</td><td>Midwest</td><td>416</td><td>24.0%</td><td>53</td><td>$448K</td><td>54.0%</td><td>0.0%</td><td>17.2%</td></tr><tr><td>Union Jewelers</td><td>Jewelry</td><td>Midwest</td><td>414</td><td>23.2%</td><td>45</td><td>$380K</td><td>47.9%</td><td>0.0%</td><td>20.3%</td></tr><tr><td>Star Fine Jewelry</td><td>Jewelry</td><td>Midwest</td><td>382</td><td>18.1%</td><td>43</td><td>$362K</td><td>60.9%</td><td>4.7%</td><td>17.8%</td></tr><tr><td>Union Jewelers</td><td>Jewelry</td><td>South</td><td>361</td><td>17.2%</td><td>24</td><td>$193K</td><td>38.7%</td><td>0.0%</td><td>14.9%</td></tr><tr><td>Riverside Fine Jewelry</td><td>Jewelry</td><td>South</td><td>361</td><td>17.2%</td><td>31</td><td>$258K</td><td>48.4%</td><td>0.0%</td><td>16.4%</td></tr><tr><td>Riverside Jewelers</td><td>Jewelry</td><td>Northeast</td><td>426</td><td>16.4%</td><td>38</td><td>$296K</td><td>54.3%</td><td>0.0%</td><td>16.0%</td></tr><tr><td>Summit Jewelers</td><td>Jewelry</td><td>Midwest</td><td>384</td><td>16.4%</td><td>37</td><td>$303K</td><td>61.9%</td><td>0.0%</td><td>20.6%</td></tr><tr><td>Discount Jewelers</td><td>Jewelry</td><td>Northeast</td><td>390</td><td>15.9%</td><td>35</td><td>$290K</td><td>58.1%</td><td>5.7%</td><td>21.9%</td></tr><tr><td>Union Jewelers</td><td>Jewelry</td><td>West</td><td>372</td><td>15.1%</td><td>27</td><td>$210K</td><td>48.2%</td><td>0.0%</td><td>16.6%</td></tr><tr><td>Pioneer Jewelers</td><td>Jewelry</td><td>Midwest</td><td>397</td><td>13.8%</td><td>17</td><td>$131K</td><td>30.9%</td><td>0.0%</td><td>22.3%</td></tr><tr><td>National Fine Jewelry</td><td>Jewelry</td><td>Northeast</td><td>383</td><td>13.8%</td><td>32</td><td>$269K</td><td>58.5%</td><td>0.0%</td><td>18.4%</td></tr><tr><td>Pioneer Jewelry &amp; Gifts</td><td>Jewelry</td><td>Midwest</td><td>391</td><td>13.0%</td><td>23</td><td>$183K</td><td>45.1%</td><td>0.0%</td><td>21.5%</td></tr><tr><td>Lakeside Jewelry &amp; Gifts</td><td>Jewelry</td><td>West</td><td>391</td><td>13.0%</td><td>28</td><td>$236K</td><td>54.9%</td><td>0.0%</td><td>19.4%</td></tr><tr><td>Heritage Jewelry &amp; Gifts</td><td>Jewelry</td><td>West</td><td>385</td><td>10.7%</td><td>25</td><td>$203K</td><td>61.0%</td><td>0.0%</td><td>18.0%</td></tr><tr><td>Metro Jewelers</td><td>Jewelry</td><td>Midwest</td><td>415</td><td>10.6%</td><td>25</td><td>$195K</td><td>54.5%</td><td>0.0%</td><td>18.1%</td></tr><tr><td>Prime Fine Jewelry</td><td>Jewelry</td><td>Northeast</td><td>393</td><td>9.4%</td><td>22</td><td>$176K</td><td>59.5%</td><td>0.0%</td><td>13.8%</td></tr><tr><td>Metro Fine Jewelry</td><td>Jewelry</td><td>Midwest</td><td>402</td><td>6.2%</td><td>16</td><td>$127K</td><td>64.0%</td><td>0.0%</td><td>19.1%</td></tr><tr><td>Coastal Jewelry &amp; Gifts</td><td>Jewelry</td><td>West</td><td>393</td><td>4.8%</td><td>13</td><td>$107K</td><td>68.4%</td><td>0.0%</td><td>12.8%</td></tr></tbody></table>
+      </details>
+    </section>
+</div>
+  <div class="tab-panel" id="tab4">
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-label">Records extracted</div>
+        <div class="tile-value">348,143</div>
+        <div class="tile-sub">across 2 pipeline runs (Day 1 backfill + Day 2 incremental)</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Loaded to warehouse</div>
+        <div class="tile-value">344,471</div>
+        <div class="tile-sub">98.9% pipeline success rate</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Quarantined</div>
+        <div class="tile-value">3,672</div>
+        <div class="tile-sub">1.1% of records</div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Pipeline runs logged</div>
+        <div class="tile-value">2</div>
+        <div class="tile-sub">each fully reconciled: loaded + rejected = extracted</div>
+      </div></div>
+    
+      <section class="card">
+        <h2>Records processed by table</h2>
+        <p class="note">Every raw record extracted from the S3-style landing zone, by table. Bar length is records extracted; loaded/rejected counts in the tooltip and sub-label.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="customers — 8,000 · 8,000 loaded · 0 rejected">
+          <div class="row-label">customers</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:3.87%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">8,000<span class="row-sub">8,000 loaded · 0 rejected</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="retailers — 150 · 150 loaded · 0 rejected">
+          <div class="row-label">retailers</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:0.80%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">150<span class="row-sub">150 loaded · 0 rejected</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="products — 72 · 72 loaded · 0 rejected">
+          <div class="row-label">products</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:0.80%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">72<span class="row-sub">72 loaded · 0 rejected</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="applications — 60,000 · 59,349 loaded · 651 rejected">
+          <div class="row-label">applications</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:29.03%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">60,000<span class="row-sub">59,349 loaded · 651 rejected</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="risk_scores — 60,000 · 59,349 loaded · 651 rejected">
+          <div class="row-label">risk_scores</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:29.03%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">60,000<span class="row-sub">59,349 loaded · 651 rejected</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="leases — 13,244 · 13,221 loaded · 23 rejected">
+          <div class="row-label">leases</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:6.41%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">13,244<span class="row-sub">13,221 loaded · 23 rejected</span></div>
+        </div>
+        <div class="row" tabindex="0" data-tip="payments — 206,677 · 204,330 loaded · 2,347 rejected">
+          <div class="row-label">payments</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:100.00%;background:var(--series-1)"></div>
+          </div>
+          <div class="row-value">206,677<span class="row-sub">204,330 loaded · 2,347 rejected</span></div>
+        </div></div>
+      </section>
+    <div class="grid-2">
+      
+      <section class="card">
+        <h2>Quarantined records by defect type</h2>
+        <p class="note">The Python validate/transform stages catch these before they ever reach the warehouse. Every rejected row is written to data/rejected/ with a reject_reason column, never silently dropped.</p>
+        <div class="bars">
+        <div class="row" tabindex="0" data-tip="orphaned payment no matching lease — 995">
+          <div class="row-label">orphaned payment no matching lease</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:100.00%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">995</div>
+        </div>
+        <div class="row" tabindex="0" data-tip="invalid date — 806">
+          <div class="row-label">invalid date</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:81.01%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">806</div>
+        </div>
+        <div class="row" tabindex="0" data-tip="invalid amount — 740">
+          <div class="row-label">invalid amount</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:74.37%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">740</div>
+        </div>
+        <div class="row" tabindex="0" data-tip="unknown application fk — 674">
+          <div class="row-label">unknown application fk</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:67.74%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">674</div>
+        </div>
+        <div class="row" tabindex="0" data-tip="duplicate id — 219">
+          <div class="row-label">duplicate id</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:22.01%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">219</div>
+        </div>
+        <div class="row" tabindex="0" data-tip="missing retailer — 149">
+          <div class="row-label">missing retailer</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:14.97%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">149</div>
+        </div>
+        <div class="row" tabindex="0" data-tip="null risk score — 52">
+          <div class="row-label">null risk score</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:5.23%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">52</div>
+        </div>
+        <div class="row" tabindex="0" data-tip="unrecognized product category — 37">
+          <div class="row-label">unrecognized product category</div>
+          <div class="row-track">
+            <div class="row-fill" style="width:3.72%;background:var(--critical)"></div>
+          </div>
+          <div class="row-value">37</div>
+        </div></div>
+      </section>
+      
+      <section class="card">
+        <h2>Pipeline run history</h2>
+        <p class="note">Each run is independently reconciled -- loaded + rejected always equals extracted -- and watermark-driven, so a rerun against unchanged data extracts zero new records.</p>
+        <table><caption>Run history</caption><thead><tr><th>Run ID</th><th>Timestamp (UTC)</th><th>Extracted</th><th>Loaded</th><th>Rejected</th><th>Success rate</th></tr></thead><tbody><tr><td>0ac5f5204220</td><td>2026-08-25 06:30:44</td><td>341,878</td><td>338,261</td><td>3,617</td><td>98.9%</td></tr><tr><td>621dcb3309f3</td><td>2026-08-25 06:32:31</td><td>6,265</td><td>6,210</td><td>55</td><td>99.1%</td></tr></tbody></table>
+      </section>
+    </div>
+    
+      <section class="card">
+        <h2>Data quality detail by table</h2>
+        <p class="note">Every figure behind the chart above.</p>
+        <table><caption>Records by table</caption><thead><tr><th>Table</th><th>Extracted</th><th>Loaded</th><th>Rejected</th><th>Success rate</th></tr></thead><tbody><tr><td>customers</td><td>8,000</td><td>8,000</td><td>0</td><td>100.0%</td></tr><tr><td>retailers</td><td>150</td><td>150</td><td>0</td><td>100.0%</td></tr><tr><td>products</td><td>72</td><td>72</td><td>0</td><td>100.0%</td></tr><tr><td>applications</td><td>60,000</td><td>59,349</td><td>651</td><td>98.9%</td></tr><tr><td>risk_scores</td><td>60,000</td><td>59,349</td><td>651</td><td>98.9%</td></tr><tr><td>leases</td><td>13,244</td><td>13,221</td><td>23</td><td>99.8%</td></tr><tr><td>payments</td><td>206,677</td><td>204,330</td><td>2,347</td><td>98.9%</td></tr></tbody></table>
+      </section>
+</div>
+
+  <footer>Built from <code>dashboard_data.json</code> by <code>build_dashboard.py</code> ·
+    datamarts defined in <code>sql/marts/</code> · pipeline in <code>src/pipeline.py</code> ·
+    source data in <code>datamart_exports/</code> and <code>fintech_powerbi_source.xlsx</code>.</footer>
+</div>
+<div id="tip" role="status"></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function show(e, text) {
+    tip.textContent = text;
+    tip.style.opacity = '1';
+    var x = e.clientX + 14, y = e.clientY + 14;
+    var r = tip.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 8) x = e.clientX - r.width - 14;
+    if (y + r.height > window.innerHeight - 8) y = e.clientY - r.height - 14;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  function hide() { tip.style.opacity = '0'; }
+
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('mousemove', function (e) { show(e, el.getAttribute('data-tip')); });
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('focus', function () {
+      var b = el.getBoundingClientRect();
+      show({ clientX: b.left + b.width / 2, clientY: b.top }, el.getAttribute('data-tip'));
+    });
+    el.addEventListener('blur', hide);
+  });
+
+  document.querySelectorAll('.linechart').forEach(function (svg) {
+    var cross = svg.querySelector('.crosshair');
+    if (!cross) return;
+    svg.querySelectorAll('.hit[data-x]').forEach(function (h) {
+      h.addEventListener('mouseenter', function () {
+        var x = h.getAttribute('data-x');
+        cross.setAttribute('x1', x); cross.setAttribute('x2', x);
+        cross.style.opacity = '1';
+      });
+    });
+    svg.addEventListener('mouseleave', function () { cross.style.opacity = '0'; });
+  });
+
+  var tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabs.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>

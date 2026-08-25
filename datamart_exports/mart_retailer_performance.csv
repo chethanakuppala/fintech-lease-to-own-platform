@@ -1,0 +1,151 @@
+retailer_id,retailer_name,primary_category,region,applications,approvals,approval_rate_pct,avg_risk_score,conversions,approved_to_lease_conversion_pct,leases,lease_volume,default_rate_pct,delinquency_rate_pct
+RET-0052,Liberty Sleep Center,Mattresses & Bedding,South,370,232.0,62.7,51.3,121.0,52.16,122,365498.3100000003,0.0,20.7
+RET-0061,Pioneer Auto Center,Tires & Auto,West,372,232.0,62.37,51.1,128.0,55.17,128,211160.81999999995,0.78,20.2
+RET-0125,Star Tire & Auto,Tires & Auto,West,402,241.0,59.95,53.0,135.0,56.02,135,236748.26999999987,0.0,20.17
+RET-0090,Summit TV & Appliance,Electronics,West,387,230.0,59.43,51.2,123.0,53.48,125,245212.46999999986,0.8,19.35
+RET-0021,Frontier Tire Outlet,Tires & Auto,Northeast,427,253.0,59.25,52.7,127.0,50.2,128,233723.94999999992,0.78,19.4
+RET-0085,Discount Auto Center,Tires & Auto,Midwest,360,213.0,59.17,51.1,121.0,56.81,120,212037.65000000005,0.83,19.91
+RET-0029,Lakeside Auto Center,Tires & Auto,South,392,231.0,58.93,50.7,123.0,53.25,122,207930.29000000004,1.64,23.52
+RET-0078,Union Tech Outlet,Computers & Laptops,South,394,231.0,58.63,51.5,119.0,51.52,118,235052.62999999995,0.0,20.78
+RET-0022,Value Computers,Computers & Laptops,South,403,236.0,58.56,49.9,131.0,55.51,131,282912.08,0.76,20.44
+RET-0064,Heritage Fitness Outlet,Home Fitness,West,396,231.0,58.33,52.7,127.0,54.98,129,333939.2600000001,1.55,20.27
+RET-0138,City Electronics Outlet,Electronics,Midwest,405,236.0,58.27,51.2,125.0,52.97,125,276689.82,0.0,20.0
+RET-0134,Value Computers,Computers & Laptops,South,402,234.0,58.21,50.6,123.0,52.56,124,259351.34999999998,0.81,21.15
+RET-0005,Heritage Auto Center,Tires & Auto,South,405,233.0,57.53,52.3,124.0,53.22,124,225412.04999999987,0.0,19.38
+RET-0010,Summit Electronics Outlet,Electronics,Northeast,394,226.0,57.36,52.6,126.0,55.75,127,263830.44000000006,0.79,19.36
+RET-0044,Star Sleep Center,Mattresses & Bedding,West,415,237.0,57.11,51.0,126.0,53.16,126,361769.5499999999,0.79,20.94
+RET-0114,Liberty TV & Appliance,Electronics,South,392,223.0,56.89,50.8,113.0,50.67,113,232630.79,1.77,20.18
+RET-0077,Prime Tire & Auto,Tires & Auto,Midwest,400,225.0,56.25,49.7,121.0,53.78,122,207599.47,1.64,21.69
+RET-0025,Frontier Furniture & Mattress,Furniture,South,395,222.0,56.2,52.7,112.0,50.45,112,399509.71000000037,1.79,20.84
+RET-0013,National Tire Outlet,Tires & Auto,West,402,225.0,55.97,52.5,119.0,52.89,117,207351.09999999998,0.85,19.6
+RET-0147,Union Appliance Outlet,Appliances,Northeast,426,231.0,54.23,52.9,119.0,51.52,119,407858.73999999993,0.84,19.63
+RET-0020,Metro Sleep Center,Mattresses & Bedding,Northeast,403,216.0,53.6,51.3,117.0,54.17,116,344333.53,1.72,20.24
+RET-0080,Crossroads Fitness Outlet,Home Fitness,South,361,193.0,53.46,52.2,103.0,53.37,103,265326.35,1.94,21.67
+RET-0040,Metro Fitness Outlet,Home Fitness,Northeast,376,200.0,53.19,51.4,110.0,55.0,110,304881.07999999996,1.82,20.78
+RET-0099,Value Home Appliance,Appliances,Midwest,441,234.0,53.06,52.5,124.0,52.99,125,388972.63999999996,0.0,21.64
+RET-0012,Metro Sleep Center,Mattresses & Bedding,Midwest,401,212.0,52.87,53.2,117.0,55.19,117,358997.01999999996,0.0,19.07
+RET-0118,Lakeside Computers,Computers & Laptops,Northeast,384,203.0,52.86,51.2,105.0,51.72,105,229325.93999999997,0.95,20.75
+RET-0129,Prime Home Furnishings,Furniture,Midwest,405,214.0,52.84,50.3,110.0,51.4,110,389060.25000000023,0.0,19.38
+RET-0110,Capitol Electronics & PC,Computers & Laptops,South,415,218.0,52.53,51.8,125.0,57.34,125,293768.35,1.6,19.61
+RET-0120,Liberty Fitness Outlet,Home Fitness,Northeast,418,219.0,52.39,50.7,123.0,56.16,123,322132.31999999995,0.81,21.45
+RET-0062,Coastal Electronics & PC,Computers & Laptops,South,371,193.0,52.02,50.1,106.0,54.92,105,213105.37000000005,3.81,22.06
+RET-0115,Value Appliance Outlet,Appliances,South,358,186.0,51.96,52.0,94.0,50.54,95,322306.7900000001,0.0,19.94
+RET-0042,Discount Electronics,Electronics,Midwest,365,189.0,51.78,53.0,88.0,46.56,88,177119.17,1.14,18.31
+RET-0070,Union Computers,Computers & Laptops,Northeast,396,205.0,51.77,50.6,113.0,55.12,113,237188.47,0.0,19.92
+RET-0098,National Electronics,Electronics,Midwest,427,221.0,51.76,53.5,120.0,54.3,120,269221.06999999995,0.0,22.31
+RET-0074,Home Electronics,Electronics,Northeast,375,194.0,51.73,52.0,110.0,56.7,109,215211.99000000005,0.0,20.3
+RET-0108,City Mattress Outlet,Mattresses & Bedding,South,420,217.0,51.67,49.3,118.0,54.38,118,336015.75,0.0,19.67
+RET-0100,Prime Sleep Center,Mattresses & Bedding,West,377,194.0,51.46,50.5,103.0,53.09,104,313372.87999999995,0.0,21.33
+RET-0045,Frontier Tire & Auto,Tires & Auto,West,366,188.0,51.37,51.1,100.0,53.19,100,179817.65,2.0,20.13
+RET-0073,Coastal Furniture,Furniture,Midwest,424,217.0,51.18,50.2,114.0,52.53,115,424805.2000000001,5.22,23.77
+RET-0112,Lakeside Fitness Equipment,Home Fitness,South,397,203.0,51.13,53.2,97.0,47.78,99,256228.41000000003,2.02,21.41
+RET-0082,Metro Electronics,Electronics,West,388,198.0,51.03,50.6,101.0,51.01,101,234185.48000000004,0.99,19.7
+RET-0081,City Furniture & Mattress,Furniture,South,391,198.0,50.64,51.2,104.0,52.53,104,350317.33,1.92,19.33
+RET-0011,Prime Home Appliance,Appliances,Midwest,396,200.0,50.51,51.7,112.0,56.0,112,378930.7200000001,2.68,19.08
+RET-0117,Crossroads Tire Outlet,Tires & Auto,Northeast,398,201.0,50.5,51.7,122.0,60.7,122,199643.89000000007,0.82,18.3
+RET-0032,Pioneer Fitness Equipment,Home Fitness,Northeast,415,209.0,50.36,51.9,112.0,53.59,109,293810.26,0.92,21.63
+RET-0016,Capitol Fitness Outlet,Home Fitness,West,388,195.0,50.26,52.0,107.0,54.87,105,277235.59999999986,1.9,19.13
+RET-0083,Union Appliance Outlet,Appliances,Midwest,372,186.0,50.0,51.0,101.0,54.3,101,332877.7299999999,0.0,17.99
+RET-0054,Capitol Tech Outlet,Computers & Laptops,South,380,187.0,49.21,49.2,104.0,55.61,102,221449.98999999993,0.98,21.89
+RET-0009,Crossroads Furniture,Furniture,South,387,189.0,48.84,52.4,100.0,52.91,100,353159.7899999999,0.0,21.3
+RET-0072,Crossroads Home Fitness,Home Fitness,South,398,194.0,48.74,50.1,100.0,51.55,100,282471.39,0.0,20.57
+RET-0014,City Tech Outlet,Computers & Laptops,Northeast,379,184.0,48.55,52.8,96.0,52.17,96,175681.49,1.04,19.37
+RET-0139,Star Home Appliance,Appliances,West,374,180.0,48.13,51.8,97.0,53.89,97,327781.21999999986,0.0,20.27
+RET-0086,Coastal Electronics & PC,Computers & Laptops,Midwest,406,194.0,47.78,52.2,117.0,60.31,117,259308.63999999998,1.71,20.39
+RET-0065,Coastal Home Furnishings,Furniture,South,395,188.0,47.59,50.8,108.0,57.45,108,381307.9600000003,1.85,19.7
+RET-0101,Heritage Tire & Auto,Tires & Auto,Midwest,419,198.0,47.26,52.1,106.0,53.54,106,191291.95,0.94,22.97
+RET-0093,Frontier Tire Outlet,Tires & Auto,South,397,187.0,47.1,51.6,88.0,47.06,89,145930.39999999994,2.25,20.48
+RET-0038,Union Tech Outlet,Computers & Laptops,West,420,197.0,46.9,52.9,119.0,60.41,120,260579.37000000008,0.83,20.27
+RET-0057,Coastal Furniture,Furniture,Midwest,367,172.0,46.87,50.5,94.0,54.65,94,325054.45999999996,1.06,19.84
+RET-0105,Star Furniture,Furniture,Midwest,406,190.0,46.8,52.6,100.0,52.63,100,342029.17,3.0,19.2
+RET-0088,Family Fitness Equipment,Home Fitness,West,375,174.0,46.4,53.3,106.0,60.92,106,288783.89000000013,1.89,20.11
+RET-0146,Liberty Electronics,Electronics,Northeast,388,180.0,46.39,53.0,97.0,53.89,97,217619.94,0.0,18.51
+RET-0096,Coastal Fitness Equipment,Home Fitness,Midwest,427,198.0,46.37,51.9,107.0,54.04,106,294178.12999999995,0.94,20.2
+RET-0116,City Mattress Outlet,Mattresses & Bedding,Northeast,438,201.0,45.89,50.7,113.0,56.22,113,322009.04000000004,4.42,22.06
+RET-0136,City Home Fitness,Home Fitness,Northeast,408,187.0,45.83,50.7,103.0,55.08,102,264054.72000000003,0.0,20.58
+RET-0106,Discount Electronics Outlet,Electronics,Midwest,395,177.0,44.81,50.1,92.0,51.98,91,185043.08999999997,1.1,19.11
+RET-0008,Heritage Fitness Equipment,Home Fitness,West,369,164.0,44.44,51.7,82.0,50.0,82,216483.56999999995,0.0,17.66
+RET-0130,Value Electronics,Electronics,West,397,176.0,44.33,51.0,98.0,55.68,98,221583.96000000008,2.04,18.97
+RET-0068,Heritage Sleep Center,Mattresses & Bedding,Northeast,395,175.0,44.3,53.0,88.0,50.29,89,264695.36000000004,1.12,19.37
+RET-0142,Liberty Electronics & PC,Computers & Laptops,South,407,179.0,43.98,51.1,86.0,48.04,86,164292.75999999995,1.16,20.36
+RET-0145,Crossroads Home Furnishings,Furniture,West,368,161.0,43.75,51.3,93.0,57.76,92,342187.17999999993,0.0,19.71
+RET-0092,Lakeside Mattress Outlet,Mattresses & Bedding,South,421,183.0,43.47,52.5,113.0,61.75,113,322001.5200000001,0.88,18.81
+RET-0122,Frontier Electronics Outlet,Electronics,Northeast,382,166.0,43.46,50.5,90.0,54.22,90,191033.33000000005,1.11,18.0
+RET-0058,Riverside Electronics,Electronics,Northeast,386,167.0,43.26,50.8,94.0,56.29,95,195863.93999999994,0.0,22.16
+RET-0140,Family Mattress Co.,Mattresses & Bedding,South,424,183.0,43.16,50.8,89.0,48.63,90,281915.23,0.0,18.3
+RET-0046,Family Electronics & PC,Computers & Laptops,South,400,172.0,43.0,51.8,89.0,51.74,89,203111.89,0.0,21.35
+RET-0006,City Electronics & PC,Computers & Laptops,South,389,167.0,42.93,51.4,97.0,58.08,97,203226.29000000004,0.0,22.21
+RET-0034,National Electronics,Electronics,Northeast,411,175.0,42.58,51.0,105.0,60.0,105,227512.63999999993,0.95,20.08
+RET-0004,Crossroads Mattress Co.,Mattresses & Bedding,Northeast,386,164.0,42.49,52.1,85.0,51.83,86,249262.03999999995,2.33,19.3
+RET-0028,Union Sleep Center,Mattresses & Bedding,Midwest,365,155.0,42.47,52.1,70.0,45.16,70,194804.42999999996,0.0,19.79
+RET-0049,Heritage Furniture,Furniture,Midwest,420,178.0,42.38,52.5,99.0,55.62,99,355661.2499999998,1.01,20.27
+RET-0094,Capitol Computers,Computers & Laptops,Northeast,418,177.0,42.34,52.1,87.0,49.15,87,196521.37999999995,0.0,20.67
+RET-0069,Summit Tire & Auto,Tires & Auto,West,387,163.0,42.12,49.5,80.0,49.08,80,137101.30999999997,2.5,22.57
+RET-0024,Prime Fitness Equipment,Home Fitness,South,370,155.0,41.89,50.5,84.0,54.19,84,230512.28000000003,1.19,19.48
+RET-0019,Lakeside Home Appliance,Appliances,West,418,175.0,41.87,50.2,92.0,52.57,92,300961.49000000005,0.0,18.89
+RET-0053,Discount Auto Center,Tires & Auto,South,428,179.0,41.82,51.6,92.0,51.4,92,158019.39,0.0,19.19
+RET-0141,Frontier Tire & Auto,Tires & Auto,Midwest,387,161.0,41.6,51.0,80.0,49.69,80,152000.69999999998,1.25,18.05
+RET-0037,Star Auto Center,Tires & Auto,South,408,169.0,41.42,51.4,90.0,53.25,91,165575.98000000004,0.0,18.59
+RET-0132,National Mattress Co.,Mattresses & Bedding,Northeast,430,178.0,41.4,52.6,95.0,53.37,95,284189.9500000001,0.0,18.35
+RET-0144,Crossroads Home Fitness,Home Fitness,Midwest,389,159.0,40.87,52.2,88.0,55.35,88,218869.38999999996,0.0,17.74
+RET-0104,City Fitness Equipment,Home Fitness,Northeast,425,173.0,40.71,51.2,89.0,51.45,89,228513.5,2.25,19.31
+RET-0109,Liberty Auto Center,Tires & Auto,Northeast,381,155.0,40.68,52.0,93.0,60.0,93,164917.39999999997,1.08,17.03
+RET-0059,City Appliance Center,Appliances,Midwest,384,156.0,40.63,50.5,79.0,50.64,79,276915.3400000001,0.0,19.31
+RET-0097,Home Furniture,Furniture,West,397,160.0,40.3,52.3,89.0,55.63,89,306485.07000000007,3.37,18.35
+RET-0076,Value Mattress Co.,Mattresses & Bedding,Midwest,423,167.0,39.48,52.3,86.0,51.5,86,254577.65,0.0,18.54
+RET-0102,Coastal Electronics & PC,Computers & Laptops,South,387,152.0,39.28,50.2,77.0,50.66,77,150932.99000000005,1.3,19.18
+RET-0089,Metro Furniture,Furniture,Northeast,397,155.0,39.04,52.1,89.0,57.42,89,296490.80000000016,1.12,21.14
+RET-0026,City Electronics,Electronics,South,395,154.0,38.99,51.2,86.0,55.84,86,183591.33000000005,3.49,20.99
+RET-0043,City Home Appliance,Appliances,South,402,155.0,38.56,50.8,88.0,56.77,87,272321.24,1.15,21.04
+RET-0113,Frontier Furniture,Furniture,Midwest,392,151.0,38.52,49.5,80.0,52.98,80,291379.8400000001,0.0,20.84
+RET-0048,Home Home Fitness,Home Fitness,South,377,145.0,38.46,52.1,65.0,44.83,65,168843.15999999995,1.54,16.87
+RET-0067,Frontier Appliance Outlet,Appliances,West,385,148.0,38.44,52.2,77.0,52.03,76,238457.66000000006,1.32,20.52
+RET-0036,Prime Sleep Center,Mattresses & Bedding,Northeast,404,154.0,38.12,52.5,88.0,57.14,88,268294.03,2.27,18.65
+RET-0001,City Home Furnishings,Furniture,South,381,143.0,37.53,52.8,82.0,57.34,81,247675.3,0.0,17.74
+RET-0075,Value Appliance Center,Appliances,South,408,152.0,37.25,50.7,83.0,54.61,81,271718.2300000001,1.23,20.44
+RET-0137,Frontier Furniture,Furniture,South,412,153.0,37.14,52.2,86.0,56.21,86,293130.13,0.0,17.68
+RET-0066,Riverside Electronics Outlet,Electronics,Northeast,398,147.0,36.93,51.8,73.0,49.66,74,163117.82000000004,1.35,19.04
+RET-0148,Capitol Mattress Co.,Mattresses & Bedding,Northeast,407,150.0,36.86,51.1,81.0,54.0,81,239737.16999999995,0.0,19.12
+RET-0150,National Computers,Computers & Laptops,South,350,126.0,36.0,51.1,61.0,48.41,62,133309.59,0.0,20.62
+RET-0131,Riverside Home Appliance,Appliances,West,406,146.0,35.96,52.0,87.0,59.59,88,284554.08999999997,0.0,18.63
+RET-0128,City Fitness Equipment,Home Fitness,Northeast,371,132.0,35.58,49.9,78.0,59.09,77,200788.56000000003,3.9,20.31
+RET-0149,Family Tire & Auto,Tires & Auto,Midwest,388,138.0,35.57,53.3,70.0,50.72,71,125080.27999999998,0.0,19.47
+RET-0124,Riverside Mattress Outlet,Mattresses & Bedding,Midwest,360,128.0,35.56,51.2,73.0,57.03,73,210256.07000000004,0.0,18.55
+RET-0050,Discount Electronics,Electronics,South,390,137.0,35.13,51.1,73.0,53.28,73,154362.56000000006,1.37,19.34
+RET-0056,Crossroads Fitness Equipment,Home Fitness,Midwest,397,139.0,35.01,51.6,78.0,56.12,79,213221.48999999996,0.0,18.17
+RET-0091,Value Appliance Outlet,Appliances,Northeast,390,134.0,34.36,51.4,63.0,47.01,62,194827.52999999997,0.0,20.13
+RET-0018,Lakeside TV & Appliance,Electronics,West,415,142.0,34.22,50.7,76.0,53.52,76,138524.90999999997,0.0,20.1
+RET-0123,Prime Appliance Center,Appliances,Northeast,425,144.0,33.88,51.1,74.0,51.39,73,224884.76,2.74,19.64
+RET-0060,City Mattress Co.,Mattresses & Bedding,West,384,130.0,33.85,51.5,75.0,57.69,75,213019.94000000003,0.0,18.56
+RET-0027,Frontier Appliance Center,Appliances,West,410,138.0,33.66,52.6,78.0,56.52,78,276368.73,1.28,17.34
+RET-0051,Liberty Appliance Outlet,Appliances,Northeast,389,130.0,33.42,52.4,70.0,53.85,69,232725.9800000001,0.0,18.98
+RET-0126,Star Electronics & PC,Computers & Laptops,Midwest,401,134.0,33.42,51.6,65.0,48.51,66,144154.25,3.03,22.48
+RET-0030,National Electronics & PC,Computers & Laptops,Northeast,396,132.0,33.33,52.2,72.0,54.55,72,137013.94000000003,0.0,17.44
+RET-0121,Home Furniture,Furniture,South,414,137.0,33.09,51.1,71.0,51.82,72,258834.72999999995,0.0,19.68
+RET-0033,Summit Furniture & Mattress,Furniture,West,418,137.0,32.78,51.6,80.0,58.39,80,272773.2700000001,1.25,19.27
+RET-0017,Star Furniture & Mattress,Furniture,Northeast,382,125.0,32.72,51.8,70.0,56.0,70,246694.87,0.0,20.3
+RET-0002,Liberty Electronics,Electronics,South,392,128.0,32.65,51.0,77.0,60.16,78,179608.22999999998,0.0,19.68
+RET-0084,Heritage Sleep Center,Mattresses & Bedding,West,411,133.0,32.36,50.8,76.0,57.14,76,222979.62000000002,2.63,18.93
+RET-0035,National Appliance Outlet,Appliances,West,395,126.0,31.9,52.3,65.0,51.59,64,216634.49999999994,3.13,20.97
+RET-0003,Capitol Appliance Outlet,Appliances,Midwest,412,123.0,29.85,50.7,64.0,52.03,64,204486.90999999997,1.56,18.88
+RET-0133,Lakeside Auto Center,Tires & Auto,Northeast,396,113.0,28.54,50.5,62.0,54.87,61,106256.03000000003,0.0,19.37
+RET-0041,Pioneer Home Furnishings,Furniture,West,387,109.0,28.17,51.1,56.0,51.38,57,182402.38,0.0,19.11
+RET-0107,Summit Appliance Outlet,Appliances,South,388,104.0,26.8,51.5,49.0,47.12,49,172225.23999999996,0.0,17.82
+RET-0095,Heritage Jewelry & Gifts,Jewelry,Midwest,416,100.0,24.04,51.7,54.0,54.0,53,447897.5299999999,0.0,17.19
+RET-0007,Union Jewelers,Jewelry,Midwest,414,96.0,23.19,52.8,46.0,47.92,45,379760.0500000001,0.0,20.3
+RET-0047,Star Fine Jewelry,Jewelry,Midwest,382,69.0,18.06,51.0,42.0,60.87,43,361658.74000000005,4.65,17.83
+RET-0063,Union Jewelers,Jewelry,South,361,62.0,17.17,51.2,24.0,38.71,24,193495.2,0.0,14.88
+RET-0039,Riverside Fine Jewelry,Jewelry,South,361,62.0,17.17,50.6,30.0,48.39,31,258003.02,0.0,16.42
+RET-0023,Riverside Jewelers,Jewelry,Northeast,426,70.0,16.43,51.6,38.0,54.29,38,296213.17999999993,0.0,16.04
+RET-0087,Summit Jewelers,Jewelry,Midwest,384,63.0,16.41,51.4,39.0,61.9,37,302598.33,0.0,20.59
+RET-0119,Discount Jewelers,Jewelry,Northeast,390,62.0,15.9,50.9,36.0,58.06,35,289652.60000000003,5.71,21.88
+RET-0055,Union Jewelers,Jewelry,West,372,56.0,15.05,51.7,27.0,48.21,27,210152.21,0.0,16.63
+RET-0135,Pioneer Jewelers,Jewelry,Midwest,397,55.0,13.85,51.2,17.0,30.91,17,130689.53999999998,0.0,22.34
+RET-0111,National Fine Jewelry,Jewelry,Northeast,383,53.0,13.84,51.5,31.0,58.49,32,269319.94,0.0,18.35
+RET-0103,Pioneer Jewelry & Gifts,Jewelry,Midwest,391,51.0,13.04,49.5,23.0,45.1,23,183269.69,0.0,21.54
+RET-0031,Lakeside Jewelry & Gifts,Jewelry,West,391,51.0,13.04,51.3,28.0,54.9,28,235609.27000000002,0.0,19.43
+RET-0127,Heritage Jewelry & Gifts,Jewelry,West,385,41.0,10.65,52.9,25.0,60.98,25,203452.72,0.0,18.02
+RET-0079,Metro Jewelers,Jewelry,Midwest,415,44.0,10.6,49.5,24.0,54.55,25,195270.11999999997,0.0,18.06
+RET-0015,Prime Fine Jewelry,Jewelry,Northeast,393,37.0,9.41,50.1,22.0,59.46,22,175926.43,0.0,13.75
+RET-0071,Metro Fine Jewelry,Jewelry,Midwest,402,25.0,6.22,49.5,16.0,64.0,16,127165.74999999999,0.0,19.13
+RET-0143,Coastal Jewelry & Gifts,Jewelry,West,393,19.0,4.83,50.5,13.0,68.42,13,106542.54000000001,0.0,12.83

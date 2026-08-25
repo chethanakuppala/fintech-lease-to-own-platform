@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Run unit tests (validation, transform, reconciliation)
+        run: pytest tests/ -v
+
+      - name: Generate synthetic dataset
+        run: python3 src/generate_data.py
+
+      - name: Run full ETL pipeline (extract -> validate -> transform -> load -> SQL)
+        run: python3 src/pipeline.py
+
+      - name: Data-quality gate -- pipeline must clear 95% load success rate
+        run: |
+          python3 - <<'PY'
+          import json
+          latest = json.load(open("logs/latest_run.json"))
+          extracted = latest["totals"]["records_extracted"]
+          loaded = latest["totals"]["records_loaded"]
+          rate = 100 * loaded / extracted if extracted else 0
+          print(f"Pipeline success rate: {rate:.2f}%")
+          assert rate >= 95.0, f"Data quality gate failed: {rate:.2f}% < 95%"
+          PY
+
+      - name: Verify incremental rerun is a no-op (idempotency check)
+        run: |
+          cd src && python3 pipeline.py > /tmp/rerun.log
+          cd ..
+          if grep -qE "^\s+[1-9][0-9,]* records extracted" /tmp/rerun.log; then
+            echo "Incremental rerun processed records it should have skipped:"
+            cat /tmp/rerun.log
+            exit 1
+          fi
+          echo "Rerun against unchanged watermark extracted zero new records, as expected."
+
+      - name: Export datamarts and build dashboard (smoke test)
+        run: |
+          python3 src/export_marts.py
+          python3 build_dashboard.py
+          python3 build_powerbi_source.py

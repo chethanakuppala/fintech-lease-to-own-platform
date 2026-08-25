@@ -1,0 +1,5 @@
+-- ANALYTICS.DIM_PRODUCTS
+CREATE OR REPLACE TABLE ANALYTICS.DIM_PRODUCTS AS
+SELECT
+    product_id, product_category, product_name, avg_retail_price
+FROM STAGING.STG_PRODUCTS;
