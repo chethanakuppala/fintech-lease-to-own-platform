@@ -144,11 +144,11 @@ reaching the warehouse. Every rejected row is written to
 
 ## Resume bullets (filled in from this run)
 
-> Engineered an end-to-end ETL pipeline processing 348,143 synthetic fintech
-> records from an S3-style raw landing zone into a DuckDB/Snowflake-pattern
-> warehouse using Python and SQL, transforming raw application, lease,
-> retailer, and payment data into analytics-ready warehouse models (7
-> dimension/fact tables) and 5 datamarts.
+> Engineered an end-to-end ETL pipeline moving 348,143 synthetic fintech
+> records from an S3 raw landing zone through Python-based validation/
+> transformation into a Snowflake warehouse (RAW → STAGING → ANALYTICS)
+> using Python and SQL, verified end-to-end against a live AWS S3 bucket and
+> Snowflake account, in addition to a local DuckDB engine for zero-cost dev/CI.
 >
 > Improved modeled data quality to a 98.95% load-success rate by implementing
 > automated validation and reconciliation controls that identified and
@@ -156,9 +156,9 @@ reaching the warehouse. Every rejected row is written to
 > across 8 defect categories before warehouse loading — with every reject
 > traceable to a root cause and corrective action.
 >
-> Developed Snowflake-pattern fact/dimension models and 5 analytical
-> datamarts (risk, retailer, revenue, executive summary, data quality)
-> powering a 4-page Power BI-style dashboard across 348,143 records.
+> Developed Snowflake fact/dimension models and 5 analytical datamarts
+> (risk, retailer, revenue, executive summary, data quality) powering a
+> 4-page Power BI-style dashboard across 348,143 records.
 >
 > Automated pipeline quality checks through GitHub Actions CI/CD and pytest,
 > executing 24 tests on every code change to validate transformation logic,

@@ -2779,15 +2779,15 @@
     ],
     "run_history": [
       {
-        "run_id": "0ac5f5204220",
-        "run_timestamp": "2026-08-25 06:30:44.603984",
+        "run_id": "064114cc4e93",
+        "run_timestamp": "2026-08-25 08:10:08.128259",
         "extracted": 341878.0,
         "loaded": 338261.0,
         "rejected": 3617.0
       },
       {
-        "run_id": "621dcb3309f3",
-        "run_timestamp": "2026-08-25 06:32:31.836711",
+        "run_id": "837f407a4b2c",
+        "run_timestamp": "2026-08-25 08:11:59.916845",
         "extracted": 6265.0,
         "loaded": 6210.0,
         "rejected": 55.0

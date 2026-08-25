@@ -87,7 +87,7 @@ def run(incremental: bool = True) -> dict:
 
     con = load.get_connection()
     load.ensure_raw_tables(con)
-    con.execute("""
+    load.execute(con, """
         CREATE TABLE IF NOT EXISTS ANALYTICS.PIPELINE_RUN_LOG (
             run_id VARCHAR, run_timestamp TIMESTAMP, table_name VARCHAR,
             records_extracted INTEGER, records_loaded INTEGER, records_rejected INTEGER,
@@ -114,8 +114,8 @@ def run(incremental: bool = True) -> dict:
         log_rows = [(run_id, run_timestamp, table, len(raw_rows), n_loaded, len(rejected_rows), None, None)]
         log_rows += [(run_id, run_timestamp, table, None, None, None, reason, cnt)
                      for reason, cnt in breakdown.items()]
-        con.executemany(
-            "INSERT INTO ANALYTICS.PIPELINE_RUN_LOG VALUES (?, ?, ?, ?, ?, ?, ?, ?)", log_rows
+        load.executemany(
+            con, "INSERT INTO ANALYTICS.PIPELINE_RUN_LOG VALUES (?, ?, ?, ?, ?, ?, ?, ?)", log_rows
         )
         run_summary["tables"][table] = {
             "records_extracted": len(raw_rows), "records_loaded": n_loaded,

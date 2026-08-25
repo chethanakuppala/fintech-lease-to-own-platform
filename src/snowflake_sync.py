@@ -34,6 +34,11 @@ load_dotenv()
 def get_connection():
     import snowflake.connector
 
+    # use "?" placeholders (qmark) instead of the connector's pyformat
+    # default, so the same parameterized SQL in pipeline.py and this
+    # module works unchanged against both DuckDB and Snowflake
+    snowflake.connector.paramstyle = "qmark"
+
     con = snowflake.connector.connect(
         account=os.environ["SNOWFLAKE_ACCOUNT"],
         user=os.environ["SNOWFLAKE_USER"],
@@ -76,7 +81,7 @@ def upsert(con, table: str, rows: list) -> int:
     cur.execute(f"CREATE OR REPLACE TEMPORARY TABLE {stage} ({cols_ddl})")
 
     col_list = ", ".join(columns)
-    placeholders = ", ".join(["%s"] * len(columns))
+    placeholders = ", ".join(["?"] * len(columns))
     cur.executemany(
         f"INSERT INTO {stage} ({col_list}) VALUES ({placeholders})",
         [[r[c] for c in columns] for r in rows],
@@ -94,6 +99,18 @@ def upsert(con, table: str, rows: list) -> int:
     """)
     cur.execute(f"DROP TABLE IF EXISTS {stage}")
     return len(rows)
+
+
+def execute(con, sql: str, params=None):
+    """Snowflake connections don't support .execute() directly the way
+    DuckDB's do -- always go through a cursor."""
+    cur = con.cursor()
+    cur.execute(sql, params) if params is not None else cur.execute(sql)
+    return cur
+
+
+def executemany(con, sql: str, rows: list) -> None:
+    con.cursor().executemany(sql, rows)
 
 
 def run_sql_file(con, path: str) -> None:

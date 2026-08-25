@@ -162,15 +162,21 @@ step-by-step walkthrough** (creating a free-tier AWS account + scoped IAM
 user + S3 bucket, a Snowflake free-trial account + warehouse/database/role,
 and wiring the credentials in via a local, gitignored `.env` file).
 
+> **This has actually been run against real AWS + Snowflake** (2026-08-25),
+> not just designed to support it -- all 348,143 records loaded through a
+> live Snowflake warehouse and verified by direct query, matching the local
+> run exactly. Details, real numbers, and the two portability bugs that
+> surfaced (and got fixed) are in `CLOUD_SETUP.md`.
+
 - **S3**: `src/s3_sync.py push` uploads `data/raw/` to `s3://$S3_BUCKET/raw/`
   preserving the exact partition layout already on disk; `pull` does the
   reverse. `extract.py` itself never has to change either way, since it just
   reads whatever's under `data/raw/` -- point that at an EFS/S3-mounted path
   in production and it works unmodified.
-- **Snowflake**: `src/snowflake_sync.py` implements the same 5-function
-  interface as `src/load.py` (`get_connection`, `ensure_raw_tables`,
-  `load_known_ids`, `upsert`, `run_sql_file`), using a real Snowflake `MERGE`
-  for idempotent upserts instead of DuckDB's delete-then-insert.
+- **Snowflake**: `src/snowflake_sync.py` implements the same interface as
+  `src/load.py` (`get_connection`, `ensure_raw_tables`, `load_known_ids`,
+  `upsert`, `run_sql_file`, `execute`, `executemany`), using a real Snowflake
+  `MERGE` for idempotent upserts instead of DuckDB's delete-then-insert.
   `src/pipeline.py` picks between them at runtime based on the `LOAD_ENGINE`
   env var (`duckdb`, the default, or `snowflake`) -- every extract/validate/
   transform stage and all the SQL in `sql/` are unchanged either way, because

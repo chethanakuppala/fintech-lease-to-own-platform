@@ -101,6 +101,17 @@ def upsert(con, table: str, rows: list) -> int:
     return len(rows)
 
 
+def execute(con, sql: str, params=None):
+    """DuckDB connections support .execute() directly; this thin wrapper
+    just gives pipeline.py an engine-agnostic call (see snowflake_sync.py's
+    version, which has to go through a cursor instead)."""
+    return con.execute(sql, params) if params is not None else con.execute(sql)
+
+
+def executemany(con, sql: str, rows: list) -> None:
+    con.executemany(sql, rows)
+
+
 def run_sql_file(con, path: str) -> None:
     with open(path) as f:
         lines = f.readlines()

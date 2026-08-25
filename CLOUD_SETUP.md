@@ -168,10 +168,43 @@ environment without me ever needing to see them.
 
 Once this runs cleanly, this project is no longer "designed to support real
 AWS/Snowflake" — it's actually running on them, and the resume bullets in
-`FINTECH_PLATFORM_ANALYSIS.md` are backed by a live account. When you've
-completed the steps above, come back and I'll run the push/load, confirm the
-data landed correctly on both sides, and update the README to point at the
-real run instead of the local one.
+`FINTECH_PLATFORM_ANALYSIS.md` are backed by a live account.
+
+> **Verified 2026-08-25.** This project has actually been run end-to-end
+> against a real AWS account and a real Snowflake trial account — all 10 raw
+> files pushed to a real S3 bucket, and `LOAD_ENGINE=snowflake python3
+> src/pipeline.py` loaded all 348,143 records through RAW → STAGING →
+> ANALYTICS → MARTS in a live Snowflake warehouse, confirmed by querying
+> `RAW.applications` (59,349 rows) and `MARTS.MART_EXECUTIVE_SUMMARY`
+> directly — matching the local DuckDB run exactly (98.95% pipeline success
+> rate on both). Two real portability bugs surfaced and got fixed along the
+> way (both now live in the code): `sql/warehouse/04_dim_date.sql` used
+> DuckDB's `generate_series`, which doesn't exist on Snowflake — replaced
+> with a `WITH RECURSIVE` date spine that runs on both; and
+> `src/pipeline.py` called `con.execute()`/`con.executemany()` directly,
+> which DuckDB's connection object supports but Snowflake's doesn't (it
+> requires going through a cursor) — both engines now expose matching
+> `execute()`/`executemany()` helpers instead. Watermarks are also now
+> namespaced per engine (`src/watermark.py`), since the DuckDB warehouse and
+> a real Snowflake warehouse have independent load history.
+
+### Troubleshooting notes from a real run
+
+- **IAM policy "attached" but S3 still denies access**: creating a policy
+  under IAM → Policies does *not* attach it to a user by itself. Either use
+  **Add permissions → Attach policies directly** on the user (search for the
+  policy by name and check it), or **Add permissions → Create inline
+  policy** (which attaches directly, but reuses that user's inline-policy
+  namespace — a duplicate name there will fail with "policy already
+  exists" even though it won't show up under IAM → Policies, since inline
+  policies only live on the user's own Permissions tab). Confirm success by
+  checking the user's **Permissions** tab directly and looking for the
+  policy listed with "Attached via: Directly."
+- **`SNOWFLAKE_ACCOUNT` format**: don't use the `xxxxx.snowflakecomputing.com`
+  hostname, and a bare account locator (e.g. `SE20784`) may 404 too. Get the
+  exact value from Snowsight → your account/username menu (bottom-left) →
+  "Account identifier" (or **Admin → Accounts**) — modern trial accounts are
+  usually the org-account form, e.g. `MYORG-MYACCOUNT`.
 
 ## Tearing down (when you're done demoing)
 
